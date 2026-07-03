@@ -1,0 +1,781 @@
+plate,mjd,fiberID,subclass,reason
+6413,56336,524,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+6413,56336,546,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+6413,56336,560,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6413,56336,562,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+6413,56336,612,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11341,58428,100,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+11341,58428,130,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+11341,58428,150,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11341,58428,181,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5491,56034,84,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+5491,56034,102,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5491,56034,104,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+5491,56034,112,K3Iab: (4817),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+5491,56034,124,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5491,56034,157,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+1188,52650,502,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+1188,52650,521,M6,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1188,52650,522,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+1188,52650,557,M0,too many bad pixels (56%) to interpolate without fabricating most of the spectrum
+8863,57724,534,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+8863,57724,551,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8863,57724,557,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10720,58250,548,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10720,58250,580,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4565,55591,622,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+4565,55591,628,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+4565,55591,656,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+4565,55591,674,CalciumWD,non-stellar or exotic physical class (CalciumWD); spectral structure not comparable to OBAFGKM stars
+3105,54825,639,L5,non-stellar or exotic physical class (L5); spectral structure not comparable to OBAFGKM stars
+3106,54738,6,L4,non-stellar or exotic physical class (L4); spectral structure not comparable to OBAFGKM stars
+3106,54738,12,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3106,54738,13,F5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3106,54738,14,G2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3106,54738,15,K7,too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+3106,54738,19,K1,too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+7635,56979,18,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7635,56979,22,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+7635,56979,34,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+7328,56715,51,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7328,56715,60,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+1802,53885,17,Carbon_lines,non-stellar or exotic physical class (Carbon_lines); spectral structure not comparable to OBAFGKM stars
+1802,53885,35,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+1802,53885,45,F5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1802,53885,59,G2,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1188,52650,14,F5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1188,52650,27,K3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1188,52650,29,M6,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1188,52650,35,M6,too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+1188,52650,39,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+1188,52650,45,G2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1188,52650,46,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+6110,56279,22,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6110,56279,41,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6110,56279,63,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6714,56447,38,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+6714,56447,40,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6714,56447,62,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,442,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2417,53766,374,K1,too many bad pixels (48%) to interpolate without fabricating most of the spectrum
+2417,53766,375,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,376,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,389,G2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,390,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,392,Carbon,non-stellar or exotic physical class (Carbon); spectral structure not comparable to OBAFGKM stars
+2417,53766,393,M2V,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2417,53766,401,O,no resolved spectral subtype digit (classification only to letter precision: O)
+2417,53766,402,Carbon_lines,non-stellar or exotic physical class (Carbon_lines); spectral structure not comparable to OBAFGKM stars
+3105,54825,522,G2,too many bad pixels (48%) to interpolate without fabricating most of the spectrum
+3105,54825,543,K5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3105,54825,544,A0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3105,54825,545,F5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3105,54825,548,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3105,54825,549,F5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+8054,57194,479,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8054,57194,484,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10429,58145,449,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5793,56337,748,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5793,56337,759,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+5793,56337,766,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2109,53468,523,M0,too many bad pixels (49%) to interpolate without fabricating most of the spectrum
+2109,53468,533,O,no resolved spectral subtype digit (classification only to letter precision: O)
+2109,53468,554,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+2109,53468,570,A0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+574,52355,92,F2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+574,52355,94,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+574,52355,101,M7,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3959,55679,868,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3959,55679,874,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+3959,55679,886,CalciumWD,non-stellar or exotic physical class (CalciumWD); spectral structure not comparable to OBAFGKM stars
+3959,55679,892,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3959,55679,912,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2751,54243,377,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2751,54243,401,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+2751,54243,436,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+8739,57645,494,O8/O9 (167771),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8739,57645,583,B9 (105262),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+8739,57645,592,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+8739,57645,594,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+9179,57682,170,K4Iab: (34255),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+3123,54741,568,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3123,54741,581,K3,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3123,54741,596,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+10234,58153,673,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+10234,58153,765,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+10234,58153,768,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,524,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,536,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,550,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,564,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+5187,56074,568,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,584,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,586,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,587,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,600,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5187,56074,606,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+5187,56074,614,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11653,58526,654,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11653,58526,680,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11653,58526,725,K3p (165195),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11343,58430,950,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+11343,58430,954,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11344,58438,24,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11344,58438,26,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11344,58438,29,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11344,58438,42,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1816,53919,400,F9,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1816,53919,443,K5,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1816,53919,466,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+1816,53919,498,O,no resolved spectral subtype digit (classification only to letter precision: O)
+7644,57327,403,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,418,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+7644,57327,443,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7644,57327,447,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+7644,57327,501,K5Ve (118100),too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+7644,57327,504,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+7644,57327,511,M3III (44478),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7644,57327,513,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+4881,55733,426,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4881,55733,428,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+4881,55733,442,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4881,55733,444,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4881,55733,452,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+4881,55733,454,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4881,55733,457,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+4881,55733,462,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4881,55733,478,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+4881,55733,522,B2IV-V (176819),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+4573,55587,150,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4573,55587,160,O8/O9 (167771),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4573,55587,168,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4573,55587,178,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4573,55587,254,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+894,52615,439,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+894,52615,542,M2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1816,53919,291,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+1816,53919,306,G0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1816,53919,309,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+1816,53919,338,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+1816,53919,379,OB,"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3123,54741,342,F9,too many bad pixels (49%) to interpolate without fabricating most of the spectrum
+3123,54741,343,F5,too many bad pixels (48%) to interpolate without fabricating most of the spectrum
+3123,54741,374,M2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3123,54741,375,G2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3123,54741,376,M1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3123,54741,380,A0,too many bad pixels (51%) to interpolate without fabricating most of the spectrum
+3123,54741,424,Carbon,non-stellar or exotic physical class (Carbon); spectral structure not comparable to OBAFGKM stars
+3123,54741,443,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+584,52049,250,A0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+584,52049,259,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+584,52049,270,M7,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+584,52049,285,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+584,52049,289,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+584,52049,297,O,no resolved spectral subtype digit (classification only to letter precision: O)
+584,52049,310,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+584,52049,330,CarbonWD,non-stellar or exotic physical class (CarbonWD); spectral structure not comparable to OBAFGKM stars
+7027,56448,15,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+7027,56448,29,Carbon,non-stellar or exotic physical class (Carbon); spectral structure not comparable to OBAFGKM stars
+10227,58224,10,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10227,58224,18,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10227,58224,26,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2417,53766,8,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,12,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+2417,53766,13,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,21,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+2417,53766,24,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2417,53766,47,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,57,F9,too many bad pixels (50%) to interpolate without fabricating most of the spectrum
+2417,53766,59,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+3362,54939,61,G2,too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+3362,54939,99,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3362,54939,100,F5,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3362,54939,101,F2,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3362,54939,105,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3362,54939,106,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+7635,56979,126,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+7635,56979,141,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7635,56979,155,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+7635,56979,165,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+7635,56979,171,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7635,56979,176,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,71,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,86,CalciumWD,non-stellar or exotic physical class (CalciumWD); spectral structure not comparable to OBAFGKM stars
+6118,56189,497,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6118,56189,499,K3Ib... (17506),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+6118,56189,502,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+1200,52668,304,K7,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1200,52668,305,M5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1200,52668,343,M2,too many bad pixels (52%) to interpolate without fabricating most of the spectrum
+1200,52668,364,B6,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1200,52668,370,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+1200,52668,381,M2V,too many bad pixels (53%) to interpolate without fabricating most of the spectrum
+1200,52668,395,M4,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1200,52668,411,M4,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7337,56686,60,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+7337,56662,66,F6Iab: (187929),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7337,56686,93,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7337,56686,94,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+893,52589,175,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+893,52589,189,M0V,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+9178,58081,29,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7034,56564,8,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+7034,56564,16,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7034,56564,22,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+7034,56564,35,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+9177,58044,379,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+9177,58044,424,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+7642,57651,721,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+7642,57651,742,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+2120,53852,409,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+1507,53763,279,M2,too many bad pixels (48%) to interpolate without fabricating most of the spectrum
+1507,53763,280,G2,too many bad pixels (49%) to interpolate without fabricating most of the spectrum
+1507,53763,299,M2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1507,53763,306,M3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1507,53763,339,L1,non-stellar or exotic physical class (L1); spectral structure not comparable to OBAFGKM stars
+1507,53763,381,M5,too many bad pixels (49%) to interpolate without fabricating most of the spectrum
+881,52368,12,M3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+881,52368,47,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+573,52325,569,CarbonWD,non-stellar or exotic physical class (CarbonWD); spectral structure not comparable to OBAFGKM stars
+573,52325,579,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+573,52325,598,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+11321,58425,16,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11321,58425,34,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+11321,58425,46,K4III (136726),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+3105,54825,84,M4,too many bad pixels (48%) to interpolate without fabricating most of the spectrum
+3105,54825,98,F5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3105,54825,99,K1,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3105,54825,100,A0,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3105,54825,104,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3105,54825,105,G0,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+1198,52669,156,B9,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1198,52669,180,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+9552,57814,597,M2Iab: (36389),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+9552,57814,627,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3386,54952,238,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+3386,54952,248,K5,too many bad pixels (47%) to interpolate without fabricating most of the spectrum
+3386,54952,249,F5,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3386,54952,250,K5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3386,54952,251,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3386,54952,261,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+3386,54952,268,K5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3386,54952,269,K5,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+3386,54952,279,F2,too many bad pixels (52%) to interpolate without fabricating most of the spectrum
+3386,54952,280,F9,insufficient wavelength coverage (4201.5-9185.4 A); does not span the required 3900-6600 A range
+3386,54952,299,M2,too many bad pixels (50%) to interpolate without fabricating most of the spectrum
+3386,54952,304,G2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3386,54952,305,K5,too many bad pixels (47%) to interpolate without fabricating most of the spectrum
+3386,54952,306,K3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3386,54952,309,F9,too many bad pixels (48%) to interpolate without fabricating most of the spectrum
+3386,54952,311,F9,too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+3386,54952,320,Carbon,non-stellar or exotic physical class (Carbon); spectral structure not comparable to OBAFGKM stars
+3386,54952,341,B9,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+3386,54952,343,M3,too many bad pixels (50%) to interpolate without fabricating most of the spectrum
+3386,54952,344,M0,too many bad pixels (55%) to interpolate without fabricating most of the spectrum
+2746,54232,623,L1,non-stellar or exotic physical class (L1); spectral structure not comparable to OBAFGKM stars
+2746,54232,640,K7,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2747,54233,8,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2747,54233,22,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+2747,54233,30,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2747,54233,99,M1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+10725,58250,985,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10726,58199,4,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10726,58199,32,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10726,58199,45,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10726,58199,55,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+10726,58199,94,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,548,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,572,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,580,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+4258,55481,628,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,632,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,656,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6110,56279,628,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+1495,52944,569,M2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1495,52944,597,M4,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+882,52370,13,M0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+882,52370,23,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+882,52370,53,M3,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2110,53467,34,Carbon_lines,non-stellar or exotic physical class (Carbon_lines); spectral structure not comparable to OBAFGKM stars
+2110,53467,44,K5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2110,53467,45,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+574,52355,130,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+574,52355,147,M3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+4565,55591,70,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4565,55591,92,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+4565,55591,102,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+3951,55681,76,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3951,55681,96,B9.5V+... (37269),too many bad pixels (44%) to interpolate without fabricating most of the spectrum
+3951,55681,116,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3951,55681,118,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11321,58425,501,M5III (221615),too many bad pixels (33%) to interpolate without fabricating most of the spectrum
+11321,58425,508,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11321,58425,511,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11321,58425,525,A5Ia (17378),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+10227,58224,522,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10227,58224,530,CalciumWD,non-stellar or exotic physical class (CalciumWD); spectral structure not comparable to OBAFGKM stars
+7027,56448,475,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+7027,56448,492,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7027,56448,493,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+7027,56448,498,O8/O9 (167771),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7027,56448,510,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7027,56448,513,F8V (G_243-63),too many bad pixels (33%) to interpolate without fabricating most of the spectrum
+9546,57864,458,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+9546,57864,465,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,768,B5 (338529),too many bad pixels (43%) to interpolate without fabricating most of the spectrum
+5793,56337,806,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,808,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,810,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+7328,56715,615,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7328,56715,620,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,534,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,537,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11040,58456,544,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11321,58425,542,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11321,58425,544,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11321,58425,568,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+11321,58425,573,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11321,58425,585,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+3123,54741,638,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3123,54741,639,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3123,54741,640,M0V,too many bad pixels (44%) to interpolate without fabricating most of the spectrum
+3126,54804,4,G2,too many bad pixels (52%) to interpolate without fabricating most of the spectrum
+3126,54804,13,M0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+3126,54804,14,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+7644,57327,535,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,540,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,569,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,602,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,615,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,634,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+7644,57327,642,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,13,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11040,58456,33,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+5793,56337,72,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+5793,56337,84,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,108,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+8863,57724,65,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+8863,57724,94,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8863,57724,118,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+10728,58248,457,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10728,58248,487,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+10728,58248,489,G0 (63791),too many bad pixels (41%) to interpolate without fabricating most of the spectrum
+10728,58248,518,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10728,58248,542,M4.5:III (123657),too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+10728,58248,546,O8e (188001),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+10728,58248,548,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4265,55505,970,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4266,55486,26,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4266,55486,56,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4266,55486,64,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4266,55486,78,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11052,58438,612,M1 (204445),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11052,58438,631,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11052,58438,649,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11052,58438,672,B2IV-V (176819),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+584,52049,376,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+584,52049,381,M5,too many bad pixels (55%) to interpolate without fabricating most of the spectrum
+584,52049,395,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+584,52049,405,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+584,52049,433,M6,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+584,52049,434,A0,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+584,52049,467,L0,non-stellar or exotic physical class (L0); spectral structure not comparable to OBAFGKM stars
+584,52049,472,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+584,52049,487,K7,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+10437,58135,207,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+10437,58135,262,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10437,58135,280,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3959,55679,750,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3959,55679,764,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3959,55679,778,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+8276,57067,12,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+8276,57067,14,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8276,57067,19,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+8276,57067,32,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+8276,57067,53,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+5179,55957,29,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5179,55957,40,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10720,58250,79,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+10720,58250,82,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10720,58250,88,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+10720,58250,106,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+10720,58250,111,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+5801,56328,690,G5/G6IVw (26297),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5801,56328,704,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5801,56328,708,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5801,56328,728,CalciumWD,non-stellar or exotic physical class (CalciumWD); spectral structure not comparable to OBAFGKM stars
+5801,56328,738,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5801,56328,748,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5801,56328,812,O8/O9 (167771),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2430,53815,229,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2430,53815,286,M0V,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2750,54242,639,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+2751,54243,31,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+4881,55733,284,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4881,55733,300,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+4881,55733,306,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+4881,55733,322,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5486,56030,96,K0IV (191026),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+5486,56030,104,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6407,56311,64,K3p (165195),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+6407,56311,70,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6407,56311,92,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6407,56311,102,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6407,56311,112,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+1495,52944,67,L4,non-stellar or exotic physical class (L4); spectral structure not comparable to OBAFGKM stars
+1495,52944,94,O,no resolved spectral subtype digit (classification only to letter precision: O)
+1495,52944,101,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1495,52944,104,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1495,52944,106,M1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1495,52944,116,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5486,56030,166,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+12525,58932,206,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+12525,58932,225,M1 (204445),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+12525,58932,242,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7635,56979,254,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+7635,56979,290,O8e (188001),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2109,53468,197,G0,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2109,53468,238,M2V,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2724,54616,174,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2724,54616,177,K3,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2724,54616,178,F5,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2724,54616,179,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2724,54616,180,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2724,54616,181,K1,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2724,54616,189,K3,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+9178,58081,79,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+9178,58081,121,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+276,51909,489,G2,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+276,51909,516,O,no resolved spectral subtype digit (classification only to letter precision: O)
+276,51909,553,F5,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+5800,56279,926,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5800,56279,954,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5800,56279,956,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+2429,53799,99,M2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2429,53799,105,A0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2429,53799,131,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2429,53799,143,O,no resolved spectral subtype digit (classification only to letter precision: O)
+2429,53799,145,K3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2429,53799,152,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2429,53799,158,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2429,53799,166,M8,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2429,53799,173,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2429,53799,174,M3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2429,53799,176,K7,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2429,53799,182,G2,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2429,53799,188,M4,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+4265,55505,243,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+4265,55505,294,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4265,55505,312,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+4265,55505,350,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+8283,57064,397,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8283,57064,418,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+8283,57064,446,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8283,57064,469,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+5800,56279,29,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5800,56279,46,B8Ib (208501),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+5800,56279,72,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+5800,56279,76,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+5800,56279,88,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+5800,56279,132,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+5800,56279,135,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5800,56279,136,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+9553,57801,443,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+9553,57801,454,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+1199,52703,320,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+1199,52703,323,K5,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1199,52703,343,F5,too many bad pixels (52%) to interpolate without fabricating most of the spectrum
+1199,52703,398,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+1199,52703,410,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+7027,56448,80,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+7027,56448,92,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+7027,56448,107,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2417,53766,64,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,85,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,92,F9,too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+2417,53766,95,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+2417,53766,99,F2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,100,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,104,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,105,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,112,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+6407,56311,132,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6407,56311,142,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+6407,56311,166,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,260,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,288,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+5793,56337,302,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,306,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,314,B2IV-V (176819),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+581,52356,298,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+1812,53795,497,Carbon,non-stellar or exotic physical class (Carbon); spectral structure not comparable to OBAFGKM stars
+1812,53795,522,F2,too many bad pixels (50%) to interpolate without fabricating most of the spectrum
+1812,53795,554,K5,too many bad pixels (53%) to interpolate without fabricating most of the spectrum
+1812,53795,581,M0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1812,53795,587,M8,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+274,51913,63,L5,non-stellar or exotic physical class (L5); spectral structure not comparable to OBAFGKM stars
+274,51913,166,L4,non-stellar or exotic physical class (L4); spectral structure not comparable to OBAFGKM stars
+8869,57481,998,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8870,57779,39,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+8870,57779,56,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8870,57779,57,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+4263,55484,501,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+4263,55484,502,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4263,55484,524,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2417,53766,539,L5,non-stellar or exotic physical class (L5); spectral structure not comparable to OBAFGKM stars
+2417,53766,543,A0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,545,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2417,53766,546,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,549,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,550,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+2417,53766,568,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+2417,53766,569,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,578,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+2417,53766,580,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+266,51630,314,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+8729,57399,595,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+10429,58145,650,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10429,58145,666,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5794,56282,66,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+1189,52668,47,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+1189,52668,65,F9,too many bad pixels (52%) to interpolate without fabricating most of the spectrum
+1189,52668,81,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+1189,52668,87,M3,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+1189,52668,99,Carbon_lines,non-stellar or exotic physical class (Carbon_lines); spectral structure not comparable to OBAFGKM stars
+1189,52668,103,M0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+5179,55957,726,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5179,55957,740,A4V (97603),too many bad pixels (42%) to interpolate without fabricating most of the spectrum
+5179,55957,746,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4872,55944,66,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4872,55944,98,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4872,55944,121,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,146,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,162,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5793,56337,180,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5793,56337,182,K1IVa (142091),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+5793,56337,186,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+1802,53885,76,CarbonWD,non-stellar or exotic physical class (CarbonWD); spectral structure not comparable to OBAFGKM stars
+1802,53885,105,K3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+8276,57067,81,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+8276,57067,94,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8276,57067,108,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7635,56979,189,sdF3 (140283),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7635,56979,223,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+11321,58425,65,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11321,58425,68,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11321,58425,79,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11321,58425,95,CalciumWD,non-stellar or exotic physical class (CalciumWD); spectral structure not comparable to OBAFGKM stars
+10227,58224,550,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10227,58224,561,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10227,58224,570,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+12525,58932,635,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+12525,58932,656,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+12525,58932,666,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+10429,58145,575,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10429,58145,605,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2724,54616,600,F5,too many bad pixels (48%) to interpolate without fabricating most of the spectrum
+5179,55957,596,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5179,55957,620,K3V (32147),too many bad pixels (33%) to interpolate without fabricating most of the spectrum
+5179,55957,622,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+5179,55957,632,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+3951,55681,692,CalciumWD,non-stellar or exotic physical class (CalciumWD); spectral structure not comparable to OBAFGKM stars
+10227,58224,638,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,654,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,669,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,678,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,688,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7027,56448,135,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7027,56448,148,K1V... (25329),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7027,56448,170,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+7027,56448,172,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+6714,56447,154,CalciumWD,non-stellar or exotic physical class (CalciumWD); spectral structure not comparable to OBAFGKM stars
+6714,56447,172,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10227,58224,193,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2417,53766,187,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2417,53766,188,A0,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2417,53766,189,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2417,53766,195,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+2417,53766,211,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+2417,53766,216,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,218,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1495,52944,251,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1495,52944,268,M2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1495,52944,269,G2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1495,52944,270,M2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+6110,56279,342,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11633,58463,420,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+11633,58463,445,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,417,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+11040,58456,430,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+11040,58456,450,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,470,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8872,57422,579,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+8872,57422,587,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+2430,53815,375,L4,non-stellar or exotic physical class (L4); spectral structure not comparable to OBAFGKM stars
+2430,53815,412,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+8739,57645,294,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+8739,57645,325,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8739,57645,343,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+2751,54243,105,M3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2751,54243,133,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2751,54243,176,K7,too many bad pixels (37%) to interpolate without fabricating most of the spectrum
+5801,56328,918,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5801,56328,932,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3951,55681,198,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3951,55681,216,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+3951,55681,218,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3951,55681,225,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+3951,55681,238,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,188,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,204,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,212,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,230,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+9170,58048,229,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+881,52368,321,Carbon_lines,non-stellar or exotic physical class (Carbon_lines); spectral structure not comparable to OBAFGKM stars
+881,52368,337,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+881,52368,365,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+4258,55481,340,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,362,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,376,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11040,58456,380,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,395,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7328,56715,498,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7328,56715,510,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7328,56715,524,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7328,56715,526,K5Ve (118100),too many bad pixels (33%) to interpolate without fabricating most of the spectrum
+7328,56715,531,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4881,55733,376,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+4881,55733,378,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+4881,55733,388,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+10437,58135,68,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10437,58135,162,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10437,58135,165,F8V (G_243-63),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7644,57327,285,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,326,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,330,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+7644,57327,348,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,354,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7644,57327,356,B3Ve (25940),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7644,57327,367,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+2123,53793,311,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2123,53793,323,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2123,53793,335,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2123,53793,360,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2123,53793,368,L5,non-stellar or exotic physical class (L5); spectral structure not comparable to OBAFGKM stars
+2123,53793,396,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+2123,53793,415,M5,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2123,53793,432,Carbon,non-stellar or exotic physical class (Carbon); spectral structure not comparable to OBAFGKM stars
+2123,53793,433,F5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+8872,57422,452,M5III (221615),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+8872,57422,454,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8872,57422,489,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+8872,57422,496,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+8872,57422,504,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+2724,54616,214,F5,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+2724,54616,217,F9,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+266,51630,118,L1,non-stellar or exotic physical class (L1); spectral structure not comparable to OBAFGKM stars
+5793,56337,340,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,344,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5793,56337,352,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+5793,56337,374,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+881,52368,318,K5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+10720,58250,284,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,250,K3p (165195),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+4258,55481,254,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4258,55481,288,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+4258,55481,293,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+1802,53885,263,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+1802,53885,296,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+5486,56030,314,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,326,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5486,56030,346,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+7027,56448,309,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+1508,52944,431,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+1508,52944,486,M3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1508,52944,489,K3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1508,52944,507,L5.5,non-stellar or exotic physical class (L5.5); spectral structure not comparable to OBAFGKM stars
+8284,57419,283,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8284,57419,298,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+8284,57419,318,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8284,57419,319,K3p (165195),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+10436,58142,454,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10436,58142,519,G9Ib (221861),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+10436,58142,524,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+10436,58142,537,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+10436,58142,549,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+10436,58142,560,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8061,58253,377,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8061,58253,405,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8061,58253,453,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8061,58253,472,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+8061,58253,488,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+11651,58511,978,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+11651,58511,997,G5/G6IVw (26297),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8054,57194,19,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,22,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+5793,56337,27,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+5793,56337,28,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+5793,56337,37,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+5793,56337,48,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+10000,58141,23,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+12525,58932,140,M4.5:III (123657),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+12525,58932,166,A3Iae (223385),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2417,53766,123,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,138,K3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,141,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,142,K5,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2417,53766,145,G0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,147,K1,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,153,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+2417,53766,158,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2417,53766,173,F9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,175,G2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,176,K3,too many bad pixels (45%) to interpolate without fabricating most of the spectrum
+11040,58456,178,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11040,58456,223,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11633,58463,298,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+11633,58463,325,F0IV (81937),too many bad pixels (41%) to interpolate without fabricating most of the spectrum
+11633,58463,341,Ldwarf,non-stellar or exotic physical class (Ldwarf); spectral structure not comparable to OBAFGKM stars
+12525,58932,323,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+12525,58932,336,WDhotter,non-stellar or exotic physical class (WDhotter); spectral structure not comparable to OBAFGKM stars
+12525,58932,354,CV,non-stellar or exotic physical class (CV); spectral structure not comparable to OBAFGKM stars
+12525,58932,357,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+574,52355,53,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+6714,56447,318,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4263,55484,536,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4263,55484,563,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7641,57307,960,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7641,57307,963,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7641,57307,978,G9Ib (221861),too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+7642,57651,38,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+7642,57651,58,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2119,53792,323,T2,non-stellar or exotic physical class (T2); spectral structure not comparable to OBAFGKM stars
+2119,53792,341,CarbonWD,non-stellar or exotic physical class (CarbonWD); spectral structure not comparable to OBAFGKM stars
+2119,53792,378,F2,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2119,53792,389,K1,S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+4877,55707,948,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+4877,55707,961,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+4877,55707,978,G5/G6IVw (26297),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+574,52355,160,WD,non-stellar or exotic physical class (WD); spectral structure not comparable to OBAFGKM stars
+574,52355,166,WDmagnetic,non-stellar or exotic physical class (WDmagnetic); spectral structure not comparable to OBAFGKM stars
+3647,56219,50,B2Iaevar (41117),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+2417,53766,582,G0,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,597,M9,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,630,OB,"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+2417,53766,639,K3,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2417,53766,640,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+2418,53794,12,K5,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+2418,53794,15,L9,non-stellar or exotic physical class (L9); spectral structure not comparable to OBAFGKM stars
+6407,56311,652,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+6407,56311,674,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+9546,57864,701,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+1496,52883,42,K7,too many bad pixels (50%) to interpolate without fabricating most of the spectrum
+1496,52883,49,M4,too many bad pixels (46%) to interpolate without fabricating most of the spectrum
+1496,52883,78,K3,too many bad pixels (100%) to interpolate without fabricating most of the spectrum
+11040,58456,734,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+11040,58456,744,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+7328,56715,173,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+7328,56715,182,WDcooler,non-stellar or exotic physical class (WDcooler); spectral structure not comparable to OBAFGKM stars
+4872,55944,161,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
+8863,57724,137,M6III (148783),S/N below 1.0 (marginally-detected threshold; normalization on noise-dominated spectra produces unreliable artifacts)
+8863,57724,170,F3/F5V (30743),"ambiguous between two best-fit templates, SDSS did not resolve to a single subtype"
