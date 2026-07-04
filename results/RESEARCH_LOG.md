@@ -1207,3 +1207,78 @@ didn't already have one:
 
 No claim was found wrong on this pass. All 8 figures and the new CSV are
 in `FINDINGS.md`'s Section 6 source-of-truth index.
+
+## 2026-07-03 -- NaD S/N-dependence investigation and Mechanism 2 retraction
+
+Pre-publication task: Task 4 (EW table restricted to S/N>20) showed an
+apparent worsening of Tucker (adaptive)'s Na D bias at high S/N relative
+to the full dataset. Investigated as instructed before touching any document.
+
+### What was found
+
+**Step 1 (monotonicity check)**: NaD signed bias in S/N bins shows NO
+monotonic trend. The S/N 0-2 bin has *positive* mean bias (+0.339A, slight
+overestimation); the S/N 2-5 bin is near-zero (-0.037A); then bias becomes
+increasingly negative from S/N 5-20 and stays variable above 20.
+Not a simple S/N effect.
+
+**Step 2 (subclass composition)**: The S/N<=20 non-degenerate group is
+dominated by M5 (153 stars, near-zero NaD bias +0.389A), M4.5 (78),
+M3 (66), M1 (63). The S/N>20 group has 0 M5 stars; it is dominated by
+K3 (62 stars, NaD bias -3.232A -- extreme outlier) and K5 (66 stars,
+NaD bias -0.033A). The shift in mean bias between S/N groups is entirely
+driven by which subclasses happen to be bright: K3 (high S/N, extreme
+negative bias) replaces M5 (low S/N, near-zero bias). This is a
+compositional confound, not a real S/N effect.
+
+**Step 3 (mechanism for NaD)**: Computed per-subclass wavelength-mode rank
+(r2) at threshold=0.97 and correlated with per-subclass mean NaD signed
+bias. r(r2, NaD_bias) = 0.521. K3 (r2=7) has -3.23A bias; M5 (r2=54)
+has +0.39A. Figure: `eval/fig_nad_r2_vs_bias.png`. Per-subclass NaD bias
+spans -3.23 to +1.02A -- the population mean of -0.47A is a mixture, not
+a characteristic value.
+
+**Step 4 (partial correlation for H-alpha)**: Per request, checked whether
+r2 also drives H-alpha bias after controlling for intrinsic EW_orig.
+Partial correlation analysis (24 non-degenerate subclasses, n>=8):
+- r(EW_orig, Ha_bias) = -0.688, p<0.001
+- partial r(r2, Ha_bias | EW_orig) = 0.174, p=0.416 (not significant)
+- partial r(EW_orig, Ha_bias | r2) = -0.655, p=0.001
+- OLS: coefficient on r2 = 0.011 (effectively zero), on EW_orig = -0.507
+- R² with EW_orig alone = 0.473; adding r2 raises it to only 0.489
+
+H-alpha bias is not explained by r2 once EW_orig is controlled for. It is
+explained by the physical depth of H-alpha per stellar type. Hot A/F stars
+(EW_orig ~2-4A) show large negative bias (-2 to -3A); cool M stars
+(EW_orig ~0.3-0.7A) show near-zero or positive bias. Figure:
+`eval/fig_nad_r2_vs_bias.png` (right panel, colour = EW_orig).
+
+### Retraction: "roughly constant absolute bias"
+
+Earlier entries in this log (2026-06-28, "H-alpha mechanism resolved") and
+the corresponding FINDINGS.md/summary.md sections stated that Tucker
+(adaptive) shows "roughly constant absolute bias (~0.47-0.75A) across all
+3 lines" and attributed H-alpha's extreme % error to its small EW scale
+amplifying a common bias. This is now retracted:
+
+- NaD's -0.47A population-mean bias is the average of per-subclass biases
+  ranging from -3.23A (K3) to +1.02A (M6), driven by per-subclass r2.
+- H-alpha's -0.74A population-mean bias is the average of per-subclass
+  biases driven by intrinsic line depth per stellar type.
+- Ca II K's -0.75A population-mean bias is similarly heterogeneous.
+- The three population means are similar by coincidence of this particular
+  subclass mix, not because there is one underlying "fixed bite" mechanism.
+
+FINDINGS.md Section 5 and summary.md Section 5 have been rewritten with
+the correct two-mechanism account and explicit retraction of the earlier
+framing. The "H-alpha mechanism resolved" entry from 2026-06-28 is
+superseded by this entry.
+
+### What does NOT change
+
+The empirical finding that Tucker (adaptive) has a genuine, separate EW
+problem for Na D and H-alpha (in non-degenerate subclasses) is CONFIRMED
+and STRONGER after this analysis -- we now know both lines have a specific,
+mechanistically-identified explanation rather than a vague "fixed-bite"
+story. The direction of the bias (systematic underestimation) and the
+method ranking (tucker_adaptive uniquely bad for these lines) both hold.

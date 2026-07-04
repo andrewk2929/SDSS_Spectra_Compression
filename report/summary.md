@@ -227,7 +227,9 @@ dwarfs. The rare-class advantage is attributable to the star-axis
 insulation mechanism specifically (full table: `results/FINDINGS.md`
 Section 2).
 
-## 5. Mechanism 2: systematic, fixed-size amplitude underestimation, independent of Mechanism 1
+## 5. Mechanism 2: per-subclass line-fidelity failure, with two distinct mechanisms for Na D and H-alpha
+
+**(Correction 2026-07-03: an earlier version of this section stated that Tucker (adaptive) shows "roughly constant absolute bias (~0.47-0.75 A) across all 3 lines" and attributed H-alpha's severity to its small EW scale. This framing is retracted. Per-subclass analysis showed the population-mean biases are similar by coincidence, not because there is a single shared mechanism. The correct, more complex account follows.)**
 
 Restricting to **non-degenerate** subclasses only (so Mechanism 1 cannot
 be the explanation), Tucker (adaptive)'s equivalent-width reconstruction
@@ -240,45 +242,55 @@ real, separate problem for 2 of the 3 lines:
 | Na D (median %) | 27.22% | 25.30% | 26.30% | **48.33%** |
 | H-alpha (median %) | 43.16% | 42.58% | 50.22% | **81.06%** |
 
-Ca II K is *not* a separate problem -- once degenerate subclasses are
-excluded, Tucker (adaptive) is competitive with (better than 2 of 3)
-methods on this line, confirming the original ~98% Ca II K failure was
-Mechanism 1, not a Ca-II-K-specific issue. Na D and H-alpha, however, show
-a real, independent problem that survives exclusion of degenerate
-subclasses entirely.
+Ca II K is not a separate problem: once degenerate subclasses are excluded,
+Tucker (adaptive) is competitive or better on Ca II K, confirming the
+original ~98% headline was Mechanism 1. Na D and H-alpha show a real,
+independent problem, but it has different drivers per line.
 
-Checking error *direction*, not just magnitude (`results/RESEARCH_LOG.md`,
-"H-alpha mechanism resolved" entry): Tucker (adaptive) shows a systematic,
-one-directional bias toward *underestimating* line depth on all 3 lines,
-while the other 3 methods are unbiased (signed error centered near zero,
-~50/50 split between over- and under-estimation):
+**Na D: driven by per-subclass wavelength-mode rank.** Signed bias per
+subclass spans −3.23 A to +1.02 A (n≥10); r(r2, NaD_bias) = 0.521.
+K3 (r2 = 7 at this budget) has mean bias −3.23 A and 93% underestimation
+rate; M5 (r2 = 54) has bias +0.39 A. With only 7 wavelength basis vectors
+for the 100-pixel NaD block, the narrow doublet is poorly reconstructed.
+The overall population-mean bias of −0.47 A is the average of this
+heterogeneous distribution, not a characteristic value.
 
-| Line | Tucker (adaptive) mean signed error | mean true EW | % of true line strength recovered |
-|---|---|---|---|
-| Ca II K | -0.75 A | 6.44 A | 88.3% |
-| Na D | -0.47 A | 3.16 A | 85.0% |
-| H-alpha | -0.74 A | 1.25 A | **40.7%** |
+The apparent S/N-dependence of NaD bias was entirely a subclass-composition
+artifact: K3 (high S/N ~25, low r2, large negative bias) dominates the
+S/N>20 group; M5 (low S/N ~5, high r2, near-zero bias) is absent from
+S/N>20. There is no true S/N effect. See `eval/fig_nad_bias_investigation.png`.
 
-The absolute bias is roughly **constant** across all 3 lines (~0.47-0.75
-A -- Ca II K and H-alpha are nearly identical at -0.75/-0.74 A, Na D
-somewhat lower at -0.47 A; "roughly constant" is fair, not exact, see
-Figure `eval/fig7_mechanism2_scale_dependence.png`) -- H-alpha is not a
-mechanistically special case, it simply has the smallest intrinsic
-equivalent width of the 3 required lines in these spectra, so the same
-fixed-size absolute underestimation removes a much larger fraction of it.
-Tucker (adaptive) recovers under half the true H-alpha line strength on
-average, while every other method is essentially unbiased on every line.
-Figure `eval/fig4_signed_error_bias.png` shows the underlying distributions
-directly: Tucker (adaptive)'s distribution (green) is visibly shifted
-negative relative to the other 3 methods' zero-centered distributions, most
-visibly for H-alpha.
+**H-alpha: driven by intrinsic line depth (EW_orig), not wavelength-mode
+rank.** Partial correlation analysis (24 non-degenerate subclasses, n≥8):
+r(EW_orig, Hα_bias) = −0.688, p<0.001 (strong); partial r(r2, Hα_bias |
+EW_orig) = 0.174, p=0.416 (not significant); partial r(EW_orig, Hα_bias |
+r2) = −0.655, p=0.001 (still highly significant). OLS coefficient on EW_orig
+= −0.507, on r2 = 0.011 (effectively zero); R² with EW_orig alone = 0.473,
+with both = 0.489 (r2 adds nothing). Hot A/F-type stars with deep intrinsic
+H-alpha (EW_orig ~2–4 A) are systematically underestimated; cool M-type
+stars with shallow H-alpha (EW_orig ~0.3–0.7 A) show near-zero or positive
+bias. Tucker (adaptive)'s r2 raw correlation with H-alpha bias (0.324) was
+a confound: high-r2 subclasses happen to be cool stars with shallow H-alpha.
+See `eval/fig_nad_r2_vs_bias.png`.
 
-Plausible mechanism (consistent with the evidence, not independently
-re-verified beyond it): a low-rank wavelength-mode basis acts like a
-low-pass filter, attenuating sharp/deep features by a roughly fixed
-absolute amount regardless of which line -- consistent with most
-non-degenerate subclasses receiving a within-block rank well below Tucker
-(global)'s shared r2=71 at the same budget.
+**Why population-mean biases are similar across lines (by coincidence).** The
+mean signed biases for Na D (−0.47 A), H-alpha (−0.74 A), and Ca II K
+(−0.75 A) are numerically similar, but for unrelated reasons. Na D's mean
+is pulled down by K3 (−3.23 A) and up by M4/M5/M6 (+0.4–1.0 A). H-alpha's
+mean is pulled down by hot A/F stars (deep H-alpha, ~−2 A each) and up by
+cool M stars (shallow H-alpha, near-zero). These are independent mechanisms
+that produce similar averages by the particular subclass mix in this dataset.
+The earlier "fixed absolute bite" framing was wrong. Figure
+`eval/fig4_signed_error_bias.png` shows the full signed-bias distributions.
+
+**Bottom line.** Ca II K's Mechanism 2 failure is the same root cause as
+Mechanism 1 (Section 4) -- degenerate reconstruction, same story. Na D and
+H-alpha are genuine, independent, line-fidelity problems, but the mechanism
+differs per line: Na D is rank-limited (low r2 → poor narrow doublet
+fidelity), H-alpha is physics-limited (intrinsic line depth per stellar type
+determines how much absolute bias matters). The population means ended up
+in the same ~0.5–0.75 A range by coincidence of this particular subclass
+mix, not from a single shared mechanism.
 
 ## 6. What did NOT hold up
 

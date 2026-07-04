@@ -450,74 +450,100 @@ reconstructions, not by a Ca-II-K-specific problem. This is the stronger,
 not weaker, way to present it: two metrics (aggregate RMSE and Ca II K EW)
 both breaking for the same diagnosed reason.
 
-**Na D and H-alpha: a genuine, separate problem, partially explained.** Even
-restricted to non-degenerate subclasses, `tucker_adaptive` is still
-~1.6-1.9x worse than every other method (Na D: 48.33% vs 25-27%; H-alpha:
-81.06% vs 42-50%). Tested whether this is specifically about distorting the
-narrow line core disproportionately more than the surrounding continuum
-(pixel-level relative error inside the EW core window vs. outside it,
-ratio of the two, non-degenerate stars only):
+**Na D and H-alpha: a genuine, separate problem. Per-subclass analysis
+(2026-07-03) found the previously-stated mechanism ("roughly constant
+absolute bias") was wrong. Retracted explicitly below.**
 
-| Line | pca | tucker_global | tucker_adaptive | block_independent |
-|---|---|---|---|---|
-| Ca II K | 1.068 | 1.092 | 1.088 | 1.027 |
-| Na D | 1.056 | 0.995 | **1.261** | 1.125 |
-| H-alpha | 1.229 | 1.191 | 1.229 | 1.089 |
+Even restricted to non-degenerate subclasses, `tucker_adaptive` is still
+notably worse than every other method on Na D and H-alpha (Na D: 48.33%
+median % error vs 25-27%; H-alpha: 81.06% vs 43-50%). These are real
+findings. The mechanism is where the earlier account was wrong.
 
-For **Na D**, confirmed: `tucker_adaptive`'s core/rest ratio (1.261) is
-clearly elevated above every other method -- it specifically over-distorts
-the line core relative to the continuum, more than the other 3 methods do.
-For **H-alpha**, this magnitude-based mechanism does NOT hold --
-`tucker_adaptive`'s ratio (1.229) is statistically tied with `pca`'s
-(1.229), yet its EW error (81.06%) is nearly double pca's (43.16%).
+**Retraction: "roughly constant absolute bias across lines" (2026-07-03)**
 
-**H-alpha resolved by checking error *direction*, not just magnitude**: is
-`tucker_adaptive` systematically *underestimating* line depth (a directional
-bias) rather than just scattering noisily in both directions, which a
-magnitude-only metric (RMS, or the core/rest ratio above) cannot
-distinguish? Computed the signed error (`ew_reconstructed - ew_original`),
-non-degenerate subclasses, all 3 lines:
+A previous version of this section stated: "the absolute bias is roughly
+constant across lines (-0.75A, -0.47A, -0.74A) ... H-alpha is not a
+mechanistically special case; the same fixed-size absolute bite removes a
+larger fraction of it." This was established from population-mean signed
+biases and is now retracted. Per-subclass analysis shows the per-subclass
+bias distributions for Na D and H-alpha are highly heterogeneous (4+ A
+range within each line) and are driven by *different* mechanisms, not by
+a single shared "fixed absolute bite." The population means happen to fall
+in the same ballpark by coincidence, not because there is one underlying
+mechanism.
 
-| Line | tucker_adaptive mean signed error | % underestimated | recon/orig (mean strength recovered) |
-|---|---|---|---|
-| Ca II K | -0.75A | 58.8% | 88.3% |
-| Na D | -0.47A | 62.7% | 85.0% |
-| H-alpha | -0.74A | 70.4% | **40.7%** |
+**Na D: per-subclass wavelength-mode rank (r2) is the primary driver.**
 
-The other 3 methods are unbiased on every line (signed error near zero,
-~50/50 split, balanced scatter -- exactly what the magnitude-only tests
-above would predict for them). `tucker_adaptive` is systematically biased
-toward *underestimating* line depth on all 3 lines, not just H-alpha.
+The per-subclass signed NaD bias spans -3.23A to +1.02A across
+non-degenerate subclasses. Correlation r(r2, NaD_bias) = 0.521: subclasses
+with low wavelength-mode rank receive poor NaD fidelity; those with high
+rank preserve or slightly overestimate it. Key examples:
 
-**The resolving insight**: the absolute bias is roughly *constant* across
-lines (-0.75A, -0.47A, -0.74A) -- H-alpha isn't suffering a larger
-distortion, it's suffering the *same* absolute distortion as Ca II K and Na
-D. What differs is each line's intrinsic EW scale: Ca II K (mean true EW
-6.44A) and Na D (3.16A) are large enough that a ~0.5-0.75A bite is a modest
-12-15% relative hit; H-alpha's mean true EW (1.25A) is small enough that
-the *same* absolute bite removes ~59% of it. `tucker_adaptive` recovers only
-40.7% of true H-alpha line strength on average, vs ~85-88% for the other 2
-lines and ~100-105% (unbiased) for every other method on every line.
-**H-alpha's mechanism is no longer open** -- it is the same systematic
-amplitude-underestimation effect present on all 3 lines, made
-disproportionately visible by H-alpha's small absolute EW scale, not a
-separate failure mode requiring its own explanation. Plausible (consistent,
-not separately re-verified) root cause: a low-rank wavelength-mode basis
-acts like a low-pass filter, attenuating sharp/deep features by a roughly
-fixed absolute amount regardless of which line it is -- consistent with
-most non-degenerate subclasses getting a within-block rank well below
-tucker_global's r2=71 at this budget (Section 2's per-subclass rank table).
+| Subclass | r2 at ~340k | NaD mean bias |
+|---|---|---|
+| K3 | 7 | -3.23A (93% underestimated) |
+| G4 | 6 | -1.43A |
+| K5 | 15 | -0.03A (essentially unbiased) |
+| M4.5 | 49 | -0.13A |
+| M5 | 54 | +0.39A (slight overestimation) |
+| M6 | 39 | +1.02A |
 
-**Bottom line for the paper**: this is two findings, both now fully
-characterized. (1) The degenerate per-subclass rank issue from Section 2
-has a second symptom in Ca II K equivalent width -- present it together as
-one root cause, two manifestations. (2) `tucker_adaptive` has a real,
-independent line-fidelity problem -- systematic amplitude underestimation,
-roughly constant in absolute Angstroms across all 3 lines -- that survives
-even with adequate rank and is disproportionately visible in Na D and
-H-alpha specifically because those lines have smaller absolute EW scales
-than Ca II K. Both halves are now mechanistically explained, not just
-empirically observed.
+K3 (r2=7) is an extreme outlier: with only 7 wavelength basis vectors for
+the 100-pixel NaD block, the narrow 12-A doublet is badly captured.
+M5 (r2=54) and M6 (r2=39) preserve NaD well. The population-mean bias of
+-0.47A is the average of this heterogeneous distribution, not a
+characteristic value.
+
+**The apparent S/N-dependence of NaD bias was entirely a
+subclass-composition artifact.** K3 stars have high median S/N (~25) and
+extreme negative NaD bias (-3.23A, accounting for most of the S/N>20
+signal); M5 stars have low median S/N (~5) and near-zero NaD bias (+0.39A),
+and are completely absent from the S/N>20 non-degenerate group. The shift
+in mean bias between S/N<20 and S/N>20 reflects which subclasses dominate
+each bin, not a true S/N effect. Full figure: `eval/fig_nad_bias_investigation.png`.
+
+**H-alpha: intrinsic line depth per stellar type (EW_orig) is the primary
+driver -- not r2.**
+
+Partial correlation analysis (24 non-degenerate subclasses, n>=8 per
+subclass): r(EW_orig, Ha_bias) = -0.688, p<0.001 (strong). Partial
+r(r2, Ha_bias | EW_orig) = 0.174, p=0.416 (not significant -- r2 adds
+nothing once EW_orig is controlled for). Partial r(EW_orig, Ha_bias | r2)
+= -0.655, p=0.001 (EW_orig remains highly significant after controlling
+for r2). OLS on both predictors: EW_orig coefficient = -0.507, r2
+coefficient = 0.011 (effectively zero); R² with EW_orig alone = 0.473, with
+both = 0.489 (r2 contributes almost nothing). Pattern: hot A/F-type stars
+with deep intrinsic H-alpha (EW_orig ~2-4A) are systematically
+underestimated; cool M-type stars with shallow H-alpha (EW_orig ~0.3-0.7A)
+show near-zero or positive bias. Figure: `eval/fig_nad_r2_vs_bias.png` (right
+panel, coloured by EW_orig).
+
+The r2 raw correlation of 0.324 with H-alpha bias was spurious: cool
+high-r2 M stars happen to have shallow H-alpha, confounding r2 with
+EW_orig. Once EW_orig is controlled for, r2 explains nothing for H-alpha.
+
+**Why both lines give similar population-mean biases by coincidence.** The
+mean signed bias for Na D (-0.47A) and H-alpha (-0.74A) are in the same
+general range, but for different reasons: Na D's mean is pulled down by K3
+(-3.23A), a large low-r2 subclass, and pulled up by M4/M5/M6 (+0.4-1.0A);
+H-alpha's mean is pulled down by hot A/F-type stars (deep H-alpha, ~-2A
+bias each) and pulled up by cool M-type stars (shallow H-alpha, near-zero
+or positive). These are different mechanisms producing numerically similar
+averages. The Ca II K population-mean (-0.75A) is likewise a mixture.
+
+**Corrected bottom line for the paper.** This is two findings:
+(1) The degenerate per-subclass rank issue (Section 2) also explains the
+Ca II K EW failure -- same root cause, two manifestations.
+(2) `tucker_adaptive` has a real, independent line-fidelity problem on Na D
+and H-alpha that survives even with adequate rank. The mechanism differs per
+line: NaD fidelity is driven by per-subclass wavelength-mode rank (r2);
+H-alpha fidelity is driven by the physical depth of H-alpha per stellar
+type (EW_orig). Population-mean biases of ~0.47-0.75A are similar across
+lines by coincidence, not because there is a single "fixed absolute bite"
+mechanism. This is a more complex but more accurate story than the earlier
+framing. Source files for the mechanistic analysis: `eval/fig_nad_bias_investigation.png`,
+`eval/fig_nad_r2_vs_bias.png`, `results/RESEARCH_LOG.md` entry dated
+2026-07-03 ("NaD S/N-dependence investigation and Mechanism 2 retraction").
 
 Source: `results/equivalent_width_results.csv` (per-measurement),
 `results/equivalent_width_excluded.csv` (exclusions with reasons). Full
@@ -556,6 +582,11 @@ width check", "Resolving whether Stage 6 ... is the same finding as Stage
 | Star-axis k-sweep, plotted (audit) | `eval/fig6_k_sweep_compressibility.png`, raw sweep saved to `results/star_axis_k_sweep.csv` |
 | Mechanism 2 scale-dependence, plotted (audit) | `eval/fig7_mechanism2_scale_dependence.png` |
 | Contamination-artifact claims, plotted (audit) | `eval/fig8_contamination_before_after.png` |
+| NaD S/N-dependence investigation (subclass-composition artifact; K3 r2=7 driver) | `eval/fig_nad_bias_investigation.png`, `eval/fig_nad_r2_vs_bias.png` |
+| Bootstrap CIs on rare-minus-common gap (approach b, 2000 resamples, subclass-level) | `results/bootstrap_gap_cis.csv` |
+| Mean-centering control experiment (Mechanism 1 causal test; centering eliminates degeneracy) | `results/task2_mean_centering_results.csv`, `results/task2_focus_subclass_ranks.csv` |
+| NaD mechanism: r2 vs NaD_bias correlation (r=0.521) | `results/RESEARCH_LOG.md`, entry dated 2026-07-03 ("NaD S/N-dependence investigation...") |
+| H-alpha mechanism: partial-correlation confirming EW_orig drives bias, not r2 | `results/RESEARCH_LOG.md`, entry dated 2026-07-03 (same entry) |
 
 ---
 
