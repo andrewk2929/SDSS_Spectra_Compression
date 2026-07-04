@@ -1,4 +1,4 @@
-# Tucker Decomposition vs. PCA for SDSS Stellar Spectra Compression
+# Tucker Decomposition vs. PCA for SDSS Stellar Spectra Compression (Research Comparison)
 
 An empirical comparison of four spectral compression methods — PCA,
 Tucker (global), Tucker (adaptive per-subclass), and block-independent
