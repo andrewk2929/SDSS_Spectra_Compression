@@ -21,6 +21,8 @@ tensor/checkpoint_stage3_blocks.png
 # Interactive session logs
 *.log
 
-# Internal session notes / prompts -- not for the public repo
+# Internal session notes / prompts / transcripts -- not for the public repo
 HANDOFF_NEXT_SESSION.md
 QA_REPORT_SDSS_Spectra_Compression.md
+claudeprompt*.md
+claude-work*.md
