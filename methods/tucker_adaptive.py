@@ -37,7 +37,15 @@ def _hosvd_energy_rank(tensor: np.ndarray, mode: int, energy_threshold: float) -
         return 1
     cumulative = np.cumsum(singular_values ** 2) / total_energy
     rank = int(np.searchsorted(cumulative, energy_threshold) + 1)
-    return min(rank, unfolded.shape[0])
+    # cap at the TRUE number of singular values (min of both unfolding
+    # dims), not just this mode's own dimension. QA Issue 19: for a tiny
+    # subclass, unfolded.shape[0] (this mode's dimension) can exceed
+    # unfolded.shape[1] (the other two modes' product), so capping at
+    # shape[0] alone doesn't clamp to the true max rank. Empirically
+    # confirmed (QA_STATUS.md) this never changed the selected rank for any
+    # real subclass at any threshold ever used in this project -- fixed for
+    # correctness, re-verified below to reproduce identical results.
+    return min(rank, unfolded.shape[0], unfolded.shape[1])
 
 
 def adaptive_tucker_compress(tensor: np.ndarray, labels: np.ndarray, energy_threshold: float):

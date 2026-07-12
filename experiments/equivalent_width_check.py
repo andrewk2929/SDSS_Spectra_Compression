@@ -20,6 +20,7 @@ No reconstructed arrays are persisted to disk (Stage 4/5 disk-budget rule
 still applies) -- only the computed EW values and % errors.
 """
 
+import ast
 import sys
 import warnings
 from pathlib import Path
@@ -48,15 +49,52 @@ EXCLUDED_PATH = RESULTS_DIR / "equivalent_width_excluded.csv"
 
 HEADLINE_BUDGET_TARGET = 340000
 
-# Method configs at the headline budget, taken directly from the already-
-# logged Stage 5 sweep (results/sweep_results.csv, n_stars=2220) -- not
-# re-chosen here, so the EW analysis matches the budget already reported on.
-METHOD_CONFIGS = {
-    "pca": {"k": 57, "n_params": 340850},
-    "tucker_global": {"ranks": (71, 71, 35), "n_params": 342380},
-    "tucker_adaptive": {"energy_threshold": 0.97, "n_params": 368674},
-    "block_independent": {"rank": 4, "n_params": 324800},
-}
+
+def load_method_configs(n_stars: int) -> dict:
+    """Read the actual headline-budget (~340k) configs for THIS dataset
+    directly from the just-produced results/sweep_results.csv, instead of a
+    hardcoded snapshot from one specific past run.
+
+    Previously this was a dict literal frozen from the author's own
+    2220-star run; on any other dataset size the hardcoded k/ranks/
+    threshold/rank would silently reconstruct at whatever n_params those
+    values happened to produce for the NEW dataset (not ~340k), and the
+    bare `assert p == cfg["n_params"]` would then fail with no explanation
+    (QA Issue 4). Reading from sweep_results.csv instead means Stage 6
+    always analyzes the actual headline-budget run Stage 5 just did, on any
+    dataset size -- so this now works standalone rather than only for the
+    one dataset it was written against.
+    """
+    sweep_path = RESULTS_DIR / "sweep_results.csv"
+    if not sweep_path.exists():
+        raise RuntimeError(
+            f"{sweep_path} not found. Stage 6 (equivalent-width check) analyzes "
+            "the headline-budget configs Stage 5 already found -- run "
+            "experiments/run_comparison.py first."
+        )
+    sweep = pd.read_csv(sweep_path)
+    sweep = sweep[sweep.n_stars == n_stars]
+    if sweep.empty:
+        raise RuntimeError(
+            f"No rows in {sweep_path} with n_stars={n_stars}. Stage 5 "
+            f"(experiments/run_comparison.py) must be run on this exact "
+            f"{n_stars}-star dataset before Stage 6 can pick a headline budget "
+            f"for it -- results from a different-sized dataset can't be reused."
+        )
+
+    configs = {}
+    for method in ["pca", "tucker_global", "tucker_adaptive", "block_independent"]:
+        rows = sweep[sweep.method == method]
+        if rows.empty:
+            raise RuntimeError(
+                f"No {sweep_path} rows for method={method!r}, n_stars={n_stars}. "
+                "Stage 5 did not log a run for this method on this dataset."
+            )
+        nearest = rows.loc[(rows.n_params_stored - HEADLINE_BUDGET_TARGET).abs().idxmin()]
+        configs[method] = {"n_params": int(nearest.n_params_stored), "rank_config": nearest.rank_config}
+        if method == "tucker_adaptive":
+            configs[method]["energy_threshold"] = float(nearest.energy_threshold)
+    return configs
 
 # (line_name, line_core_min, line_core_max, fit_window_min, fit_window_max)
 # Fit window must stay within that line's dedicated block (see
@@ -115,28 +153,44 @@ def measure_ew(wavelength, flux, line_core_min, line_core_max, fit_min, fit_max,
     return float(ew.value)
 
 
-def reconstruct_all_methods(flux, tensor, subclass):
+def _check_params(method, p, cfg):
+    if p != cfg["n_params"]:
+        raise RuntimeError(
+            f"{method}: reconstructing with the exact rank_config logged in "
+            f"sweep_results.csv ({cfg['rank_config']!r}) produced n_params={p}, "
+            f"but that CSV logged n_params={cfg['n_params']} for this same "
+            f"config. This method is deterministic, so this mismatch means "
+            f"something changed between when Stage 5 ran and now (code change, "
+            f"or the loaded dataset differs from the one Stage 5 swept) -- "
+            f"re-run experiments/run_comparison.py before Stage 6."
+        )
+
+
+def reconstruct_all_methods(flux, tensor, subclass, configs):
     reconstructions = {}
 
-    cfg = METHOD_CONFIGS["pca"]
-    recon, p = pca_compress(flux, cfg["k"])
-    assert p == cfg["n_params"]
+    cfg = configs["pca"]
+    k = int(cfg["rank_config"].replace("k=", ""))
+    recon, p = pca_compress(flux, k)
+    _check_params("pca", p, cfg)
     reconstructions["pca"] = ("flux", recon)
 
-    cfg = METHOD_CONFIGS["tucker_global"]
-    recon, p = tucker_compress(tensor, cfg["ranks"])
-    assert p == cfg["n_params"]
+    cfg = configs["tucker_global"]
+    ranks = ast.literal_eval(cfg["rank_config"])
+    recon, p = tucker_compress(tensor, ranks)
+    _check_params("tucker_global", p, cfg)
     reconstructions["tucker_global"] = ("tensor", recon)
 
-    cfg = METHOD_CONFIGS["tucker_adaptive"]
+    cfg = configs["tucker_adaptive"]
     recon, p = adaptive_tucker_compress(tensor, subclass, cfg["energy_threshold"])
-    assert p == cfg["n_params"]
+    _check_params("tucker_adaptive", p, cfg)
     reconstructions["tucker_adaptive"] = ("tensor", recon)
 
-    cfg = METHOD_CONFIGS["block_independent"]
+    cfg = configs["block_independent"]
+    rank = int(cfg["rank_config"].replace("uniform r=", ""))
     n_blocks = tensor.shape[2]
-    recon, p = block_independent_compress(tensor, [cfg["rank"]] * n_blocks)
-    assert p == cfg["n_params"]
+    recon, p = block_independent_compress(tensor, [rank] * n_blocks)
+    _check_params("block_independent", p, cfg)
     reconstructions["block_independent"] = ("tensor", recon)
 
     return reconstructions
@@ -154,8 +208,9 @@ def main():
     n_stars = flux.shape[0]
     print(f"Computing equivalent widths for {n_stars} stars, headline budget ~{HEADLINE_BUDGET_TARGET}")
 
+    configs = load_method_configs(n_stars)
     print("Reconstructing all 4 methods at the headline budget...")
-    reconstructions = reconstruct_all_methods(flux, tensor, subclass)
+    reconstructions = reconstruct_all_methods(flux, tensor, subclass, configs)
 
     block_for_line = {"CaII_K": "CaII_K_H", "NaD": "NaD", "Halpha": "Halpha"}
 

@@ -22,6 +22,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+ROOT = Path(__file__).parent.parent
 DATA_DIR = Path(__file__).parent
 CACHE_DIR = DATA_DIR / "fits_cache"
 MANIFEST_PATH = DATA_DIR / "manifest.csv"
@@ -38,6 +39,7 @@ FROM SpecObj
 WHERE class = 'STAR'
     AND subClass IS NOT NULL
     AND snMedian > 0
+ORDER BY plate, mjd, fiberID
 """
 
 
@@ -180,7 +182,9 @@ def build_manifest(metadata: pd.DataFrame) -> pd.DataFrame:
                 "fiberID": int(row.fiberID),
                 "subclass": row.subClass,
                 "sn_median": float(row.snMedian),
-                "local_fits_path": str(paths[idx]),
+                # relative to the repo root, not an absolute machine-specific
+                # path -- so the manifest is portable across clones
+                "local_fits_path": str(paths[idx].relative_to(ROOT)),
             })
 
         done = min(start + BATCH_SIZE, n)
@@ -191,6 +195,59 @@ def build_manifest(metadata: pd.DataFrame) -> pd.DataFrame:
         logger.warning(f"{failed}/{n} rows could not be fetched and were dropped from the manifest.")
 
     return pd.DataFrame(manifest_rows)
+
+
+def ensure_cached(manifest: pd.DataFrame) -> None:
+    """For every row in an ALREADY-BUILT manifest, verify its FITS file is
+    present and valid on this machine; fetch any that are missing.
+
+    This is what makes a fresh clone with the committed manifest.csv but an
+    empty fits_cache/ actually work: previously, Stage 1 treated manifest
+    existence as "data is ready" and skipped downloading entirely (QA Issue
+    1), so a fresh clone would load the manifest, print the checkpoint, and
+    then crash in Stage 2 with FileNotFoundError. Now Stage 1 always
+    verifies every row's file, regardless of whether the manifest itself
+    was just built or was already on disk.
+
+    Uses per-row fetch (_fetch_one), not the batch path (download_batch's
+    match_table needs a `run2d` column that the committed manifest schema
+    doesn't carry) -- slower per-file but correct, and the common case
+    (files already cached and valid) costs only a cheap FITS-open check per
+    row, no network call.
+    """
+    missing = []
+    for _, row in manifest.iterrows():
+        p = cache_path(row.plate, row.mjd, row.fiberID)
+        if not (p.exists() and _is_valid_cache_file(p)):
+            missing.append(row)
+
+    if not missing:
+        logger.info(f"All {len(manifest)} manifest FITS files already cached and valid.")
+        return
+
+    logger.info(
+        f"{len(missing)}/{len(manifest)} manifest rows are missing a valid cached "
+        f"FITS file. Fetching..."
+    )
+    failed = []
+    for i, row in enumerate(missing, start=1):
+        p = cache_path(row.plate, row.mjd, row.fiberID)
+        try:
+            hdul = _fetch_one(row.plate, row.mjd, row.fiberID)
+            _slim_hdulist(hdul).writeto(p, overwrite=True)
+        except Exception as e:
+            logger.warning(f"Failed to fetch plate={row.plate} mjd={row.mjd} fiberID={row.fiberID}: {e}")
+            failed.append(row)
+        if i % 25 == 0 or i == len(missing):
+            logger.info(f"  Fetched {i}/{len(missing)}")
+
+    if failed:
+        logger.warning(
+            f"{len(failed)}/{len(missing)} rows could not be fetched even after retry. "
+            "These stars will be missing from data/fits_cache/ and Stage 2 will fail "
+            "trying to load them -- either re-run Stage 1 (transient network issue) or "
+            "remove these rows from data/manifest.csv."
+        )
 
 
 def print_subclass_checkpoint(manifest: pd.DataFrame) -> None:
@@ -237,9 +294,14 @@ def main():
         manifest.to_csv(MANIFEST_PATH, index=False)
         logger.info(f"Manifest saved to {MANIFEST_PATH}")
 
+    # Always verify/download, whether the manifest was just built or was
+    # already on disk -- this is what makes a fresh clone (committed
+    # manifest.csv, empty fits_cache/) actually fetch the data (QA Issue 1).
+    ensure_cached(manifest)
+
     print_subclass_checkpoint(manifest)
 
-    logger.info("Stage 1 complete. Ready for Stage 2 when user confirms checkpoint.")
+    logger.info("Stage 1 complete. Proceeding to Stage 2 (no manual confirmation gate -- review the checkpoint output above if running stages individually).")
 
 
 if __name__ == "__main__":

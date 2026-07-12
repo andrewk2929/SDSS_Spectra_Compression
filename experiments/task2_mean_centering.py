@@ -3,7 +3,8 @@ Task 2: Mean-centering control experiment for Mechanism 1.
 """
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent / 'methods'))
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / 'methods'))
 
 import numpy as np
 import pandas as pd
@@ -22,7 +23,13 @@ def hosvd_rank_centered(sub_tensor, mode, threshold):
         return 1
     cum = np.cumsum(sv**2) / total
     rank = int(np.searchsorted(cum, threshold) + 1)
-    return min(rank, unfolded.shape[0])
+    # cap at the TRUE number of singular values (min of both unfolding dims),
+    # not just this mode's own dimension -- QA Issue 19, same bug as
+    # methods/tucker_adaptive.py::_hosvd_energy_rank (duplicated here rather
+    # than shared; empirically confirmed never to trigger on the real
+    # dataset at any threshold used in this project, see QA_STATUS.md, but
+    # fixed for correctness regardless)
+    return min(rank, unfolded.shape[0], unfolded.shape[1])
 
 
 def centered_adaptive_tucker(tensor, labels, threshold):
@@ -63,11 +70,27 @@ def per_star_err(tensor, recon):
 
 
 def run():
-    data = np.load('data/processed_spectra.npz')
-    tensor = np.load('tensor/spectral_tensor.npz')['tensor']
+    data = np.load(ROOT / 'data/processed_spectra.npz')
+    tensor = np.load(ROOT / 'tensor/spectral_tensor.npz')['tensor']
     subclass = data['subclass']
 
     FOCUS = ['F9','F5','K1','A0','G2','K7']
+    present = set(np.unique(subclass))
+    missing = [sc for sc in FOCUS if sc not in present]
+    if missing:
+        print(f"WARNING: focus subclass(es) {missing} not present in this dataset -- "
+              f"skipped (would otherwise crash on an empty sub-tensor). FOCUS was "
+              f"chosen as the 6 confirmed-degenerate subclasses in the 2220-star "
+              f"dataset; a different dataset will have a different degenerate set.")
+    FOCUS = [sc for sc in FOCUS if sc in present]
+    if not FOCUS:
+        raise RuntimeError(
+            "None of the hardcoded FOCUS subclasses are present in this dataset -- "
+            "this script tests a specific causal claim about specific subclasses "
+            "(F9/F5/K1/A0/G2/K7) confirmed degenerate in the 2220-star dataset; "
+            "re-derive a degenerate-subclass list for this dataset first "
+            "(see results/degenerate_subclass_analysis.csv / generate_degeneracy_analysis.py)."
+        )
     results, ranks_table = [], []
 
     for budget_label, thr in [('~85k', 0.93), ('~340k', 0.97)]:
@@ -139,8 +162,8 @@ def run():
                             'rare_err':rare_err,'common_err':common_err,'gap':gap,
                             'n_degenerate_focus':degen_u_count if label=='uncentered' else degen_c_count})
 
-    pd.DataFrame(results).to_csv('results/task2_mean_centering_results.csv', index=False)
-    pd.DataFrame(ranks_table).to_csv('results/task2_focus_subclass_ranks.csv', index=False)
+    pd.DataFrame(results).to_csv(ROOT / 'results/task2_mean_centering_results.csv', index=False)
+    pd.DataFrame(ranks_table).to_csv(ROOT / 'results/task2_focus_subclass_ranks.csv', index=False)
     print('\nSaved results/task2_mean_centering_results.csv')
     print('Saved results/task2_focus_subclass_ranks.csv')
 

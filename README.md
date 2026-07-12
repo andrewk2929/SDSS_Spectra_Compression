@@ -70,6 +70,20 @@ python reproduce_all.py
 (~438 MB). `data/manifest.csv` is included in the repository, so no
 re-querying of SDSS SQL is needed — the script just downloads the
 individual spectrum files and skips any already present in `data/fits_cache/`.
+`local_fits_path` in the manifest is stored relative to the repo root, so
+the manifest is portable across clones (it was previously baked in as the
+author's absolute machine path — fixed).
+
+**`data/manifest.csv` as committed is the canonical sample used for every
+number in this project.** Use it, don't delete it, if you want to reproduce
+the paper's exact numbers. If you delete it and let Stage 1 re-query SDSS
+from scratch, the query now has a deterministic `ORDER BY plate, mjd,
+fiberID` (previously `SELECT TOP 3000` with no ordering, which SQL Server
+does not guarantee is stable), so a fresh query against an *unchanged* SDSS
+DR17 `SpecObj` table is expected to reselect the same 3000 rows in the same
+order — but this is not an ironclad guarantee against upstream reprocessing
+or catalog updates on SDSS's end. The committed manifest is the actual
+source of truth, not a re-run of the query.
 
 Expected total wall time:
 

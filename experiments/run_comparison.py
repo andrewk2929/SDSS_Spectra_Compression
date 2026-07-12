@@ -1,6 +1,9 @@
 """
-Stage 5: matched-budget sweep across all 4 methods on the full 2306-star
-dataset. Produces ~5 roughly matched total-parameter-count budgets per
+Stage 5: matched-budget sweep across all 4 methods on the full dataset
+(2220 stars, after the sky-line/S/N-floor data-quality fix -- see
+results/RESEARCH_LOG.md; 2306 stars was the pre-fix era, still present in
+results/*_BEFORE_contamination_fix.csv for comparison only). Produces ~5
+roughly matched total-parameter-count budgets per
 method (exact matches aren't required -- the actual n_params_used for every
 run is what gets reported, never adjusted to look more matched than it is).
 

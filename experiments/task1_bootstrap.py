@@ -9,9 +9,11 @@ Approach (b): resample subclasses within each group
 
 Both use 1000 resamples. Results saved to results/bootstrap_gap_cis.csv.
 """
+import ast
 import sys, time
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent / 'methods'))
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / 'methods'))
 
 import numpy as np
 import pandas as pd
@@ -58,14 +60,14 @@ def ci95(gaps):
 
 def run():
     print('Loading data...')
-    data = np.load('data/processed_spectra.npz')
-    tensor = np.load('tensor/spectral_tensor.npz')['tensor']
+    data = np.load(ROOT / 'data/processed_spectra.npz')
+    tensor = np.load(ROOT / 'tensor/spectral_tensor.npz')['tensor']
     flux = data['flux']
     subclass = data['subclass']
 
-    degen_csv = pd.read_csv('results/degenerate_subclass_analysis.csv')
-    sub_results = pd.read_csv('results/per_subclass_results.csv')
-    sweep = pd.read_csv('results/sweep_results.csv')
+    degen_csv = pd.read_csv(ROOT / 'results/degenerate_subclass_analysis.csv')
+    sub_results = pd.read_csv(ROOT / 'results/per_subclass_results.csv')
+    sweep = pd.read_csv(ROOT / 'results/sweep_results.csv')
     clean = sweep[sweep.n_stars == 2220]
 
     # build per-star method configs from sweep_results
@@ -108,7 +110,7 @@ def run():
     tg_star_errors = {}
     from tensorly.decomposition import tucker as _tucker_direct
     for cfg in configs['tucker_global']:
-        ranks = eval(cfg['rank_config'])
+        ranks = ast.literal_eval(cfg['rank_config'])
         t0 = time.time()
         core, factors = _tucker_direct(tensor, rank=list(ranks), init='svd', n_iter_max=20, tol=1e-5)
         recon = tl.tucker_to_tensor((core, factors))
@@ -201,7 +203,7 @@ def run():
                   f'  CIb=[{lo_b:+.4f},{hi_b:+.4f}]')
 
     df = pd.DataFrame(all_results)
-    df.to_csv('results/bootstrap_gap_cis.csv', index=False)
+    df.to_csv(ROOT / 'results/bootstrap_gap_cis.csv', index=False)
     print('\nSaved results/bootstrap_gap_cis.csv')
 
     # Summary

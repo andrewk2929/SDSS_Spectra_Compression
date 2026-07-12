@@ -243,6 +243,15 @@ def figure5_degenerate_constant_error():
 
     degenerate_subclasses = ["F9", "F5", "K1", "A0", "G2", "K7"]
     non_degenerate_subclasses = ["M5", "K3", "K5"]
+    present = set(ta["subclass"])
+    for group_name, group in [("degenerate", degenerate_subclasses), ("non-degenerate", non_degenerate_subclasses)]:
+        missing = [sc for sc in group if sc not in present]
+        if missing:
+            print(f"  WARNING fig5: {group_name} subclass(es) {missing} not present in this dataset -- "
+                  f"skipped, not plotted. This figure was written for specific subclasses observed "
+                  f"in the 2220-star dataset and will need a different set on another dataset.")
+    degenerate_subclasses = [sc for sc in degenerate_subclasses if sc in present]
+    non_degenerate_subclasses = [sc for sc in non_degenerate_subclasses if sc in present]
 
     fig, ax = plt.subplots(figsize=(9, 6))
     for sc in degenerate_subclasses:
@@ -286,6 +295,16 @@ def figure6_k_sweep_compressibility():
     common = ["F9", "F5", "K3", "M5"]
     rare = ["A9", "F6", "A1", "B5", "A5"]
     k_list = [1, 2, 3, 5, 8, 12, 16, 20]
+
+    present = set(np.unique(subclass))
+    missing = [sc for sc in common + rare if sc not in present]
+    if missing:
+        print(f"  WARNING fig6: subclass(es) {missing} not present in this dataset -- "
+              f"skipped (would otherwise crash tensorly on an empty sub-tensor). This "
+              f"figure was written for specific subclasses observed in the 2220-star "
+              f"dataset and will need a different set on another dataset.")
+    common = [sc for sc in common if sc in present]
+    rare = [sc for sc in rare if sc in present]
 
     rows = []
     for sc in common + rare:

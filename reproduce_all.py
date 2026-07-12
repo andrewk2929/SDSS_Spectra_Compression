@@ -2,11 +2,15 @@
 End-to-end reproduction script for:
   Tucker Decomposition vs. PCA for SDSS Stellar Spectra Compression
 
-Runs Stages 1-7 in order. Expected total runtime on a modern laptop:
+Runs Stages 1-9 in order (as of this version, Stages 6b/7/8 -- the
+degeneracy analysis, bootstrap CIs, and mean-centering causal test -- are
+now wired in; they previously were not, so `reproduce_all.py` did not
+actually regenerate three of the paper's headline results -- QA Issue 20).
+Expected total runtime on a modern laptop:
   - First run (downloading ~3000 FITS files from SDSS): ~3-4 hours
     (dominated by network I/O; ~25 min download + ~45 min for the sweeps)
-  - With FITS cache already present: ~60-75 min
-  - With processed_spectra.npz and spectral_tensor.npz already present: ~30-45 min
+  - With FITS cache already present: ~70-90 min
+  - With processed_spectra.npz and spectral_tensor.npz already present: ~35-55 min
 
 Pre-requisites:
   pip install -r requirements.txt   (Python 3.10+ recommended)
@@ -59,8 +63,19 @@ def main():
          "Stage 5 robustness: S/N>=2.0 subset sweep"),
         (ROOT / "experiments" / "equivalent_width_check.py",
          "Stage 6: equivalent-width evaluation (Ca II K, Na D, H-alpha)"),
-        (ROOT / "eval" / "plots.py",
-         "Stage 7: generate all figures (Stages 1-4 in fig6 recompute Tucker; ~2-3 min)"),
+        (ROOT / "experiments" / "generate_degeneracy_analysis.py",
+         "Stage 6b: per-subclass degeneracy analysis + NaD investigation figures "
+         "(needs Stage 5 + Stage 6 output; previously not wired in -- QA Issue 20)"),
+        (ROOT / "experiments" / "task1_bootstrap.py",
+         "Stage 7: bootstrap 95% CIs on the headline rare-vs-common gap "
+         "(previously not wired in -- QA Issue 20)"),
+        (ROOT / "experiments" / "task2_mean_centering.py",
+         "Stage 8: mean-centering causal control experiment for Mechanism 1 "
+         "(previously not wired in -- QA Issue 20)"),
+        (ROOT / "eval" / "make_all_figures.py",
+         "Stage 9: generate every figure from current results/ (single canonical "
+         "entry point -- see eval/verify_figures_current.py to check without "
+         "regenerating; fig6 recomputes Tucker fits, ~2-3 min)"),
     ]
 
     print("\nReproduction script: Tucker Decomposition vs. PCA for SDSS Stellar Spectra")
@@ -82,7 +97,10 @@ def main():
     print(f"  results/sweep_results.csv        -- global error by method/budget")
     print(f"  results/per_subclass_results.csv -- per-subclass error breakdown")
     print(f"  results/equivalent_width_results.csv -- Stage 6 EW measurements")
-    print(f"  eval/fig[1-8]_*.png              -- all paper figures")
+    print(f"  results/degenerate_subclass_analysis*.csv -- Stage 6b degeneracy analysis")
+    print(f"  results/bootstrap_gap_cis.csv    -- Stage 7 bootstrap CIs")
+    print(f"  results/task2_mean_centering_results.csv -- Stage 8 mean-centering test")
+    print(f"  eval/fig[1-10]_*.png, eval/fig_nad_*.png -- all paper figures")
     print(f"  report/summary.md                -- written summary (static, not regenerated)")
 
 

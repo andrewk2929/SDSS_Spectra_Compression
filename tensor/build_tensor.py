@@ -161,7 +161,7 @@ def main():
 
     save_checkpoint_plot(wavelength, flux, blocks)
 
-    logger.info("Stage 3 complete. Ready for Stage 4 when user confirms checkpoint.")
+    logger.info("Stage 3 complete. Proceeding to Stage 4 (no manual confirmation gate -- review the checkpoint output above if running stages individually).")
 
 
 if __name__ == "__main__":

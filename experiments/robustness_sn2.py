@@ -1,6 +1,7 @@
 """
-Robustness check (not part of the main pipeline): re-filter the already
-sky-line-masked, S/N>=1.0 dataset down to a stricter S/N>=2.0, rebuild the
+Robustness check (run as its own stage by reproduce_all.py, separate from
+the main matched-budget sweep): re-filter the already sky-line-masked,
+S/N>=1.0 dataset down to a stricter S/N>=2.0, rebuild the
 tensor, and rerun the same matched-budget sweep. Purpose: check whether the
 core "adaptive rank allocation helps rare subclasses" finding survives a
 stricter, smaller-sample S/N cutoff, or whether it was sensitive to exactly

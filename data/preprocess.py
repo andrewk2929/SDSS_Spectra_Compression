@@ -33,6 +33,7 @@ from subclass_grouping import classify_subclass
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
+ROOT = Path(__file__).parent.parent
 DATA_DIR = Path(__file__).parent
 MANIFEST_PATH = DATA_DIR / "manifest.csv"
 EXCLUDED_PATH = DATA_DIR / "excluded_subclasses.csv"
@@ -132,7 +133,13 @@ def classify_and_load(manifest: pd.DataFrame):
             })
             continue
 
-        wavelength, flux, and_mask = load_spectrum(row.local_fits_path)
+        # local_fits_path is stored relative to the repo root so the
+        # manifest is portable across clones; resolve it from here rather
+        # than trusting the process's CWD. (Older manifests may still carry
+        # an absolute path from before this fix -- Path() passes those
+        # through unchanged.)
+        fits_path = ROOT / row.local_fits_path
+        wavelength, flux, and_mask = load_spectrum(fits_path)
         wl_min, wl_max = wavelength.min(), wavelength.max()
         if wl_min > REQUIRED_WL_MIN or wl_max < REQUIRED_WL_MAX:
             excluded_rows.append({
@@ -269,7 +276,7 @@ def main():
 
     save_checkpoint_plot(flux_matrix, wavelength, subclasses, sn_medians, plates, fiberids)
 
-    logger.info("Stage 2 complete. Ready for Stage 3 when user confirms checkpoint.")
+    logger.info("Stage 2 complete. Proceeding to Stage 3 (no manual confirmation gate -- review the checkpoint output above if running stages individually).")
 
 
 if __name__ == "__main__":

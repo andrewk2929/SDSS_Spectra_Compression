@@ -33,8 +33,18 @@ def load_subset():
     tensor = tensor_data["tensor"]
     assert tensor.shape[0] == flux.shape[0], "tensor and flux matrix row counts diverged"
 
+    n_subset = N_SUBSET
+    if flux.shape[0] < N_SUBSET:
+        print(
+            f"WARNING: dataset has only {flux.shape[0]} stars, fewer than the "
+            f"requested checkpoint subset of {N_SUBSET}. Using all {flux.shape[0]} "
+            f"stars instead (this is a small-dataset/fixture accommodation, not "
+            f"an error)."
+        )
+        n_subset = flux.shape[0]
+
     rng = np.random.default_rng(SEED)
-    idx = rng.choice(flux.shape[0], size=N_SUBSET, replace=False)
+    idx = rng.choice(flux.shape[0], size=n_subset, replace=False)
     return flux[idx], tensor[idx], subclass[idx]
 
 
