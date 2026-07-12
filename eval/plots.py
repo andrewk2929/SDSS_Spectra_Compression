@@ -328,9 +328,19 @@ def figure6_k_sweep_compressibility():
 
 
 def figure7_mechanism2_scale_dependence():
-    """Standing-rule audit: the Mechanism 2 claim ('absolute bias is roughly
-    constant across lines; H-alpha just has the smallest true EW scale') was
-    stated from a 3-row table only. Plot directly."""
+    """SUPERSEDED AUDIT FIGURE (kept for the audit trail, not as current
+    evidence). Originally built to check the claim 'absolute bias is roughly
+    constant across lines; H-alpha just has the smallest true EW scale'.
+    That claim was explicitly RETRACTED on 2026-07-03 (FINDINGS.md/summary.md
+    Section 5): the per-subclass analysis showed Na D and H-alpha biases are
+    driven by two different mechanisms (wavelength-mode rank vs. intrinsic
+    line depth) that happen to average out to similar numbers in this
+    dataset, not one shared "constant absolute bite". The bars below still
+    show real, correct numbers (mean signed bias, % line strength
+    recovered) -- only the "roughly constant / explains" framing in the
+    original titles was wrong, so the titles here now say so explicitly
+    instead of re-asserting it. See eval/fig_nad_r2_vs_bias.png for the
+    current, corrected mechanism figure."""
     degenerate_subclasses = {"F9", "F5", "K1", "A0", "G2", "K7", "A8", "O8"}
     df = pd.read_csv(RESULTS_DIR / "equivalent_width_results.csv")
     df["is_degenerate"] = df["subclass"].isin(degenerate_subclasses)
@@ -345,7 +355,7 @@ def figure7_mechanism2_scale_dependence():
     fig, axes = plt.subplots(1, 2, figsize=(11, 5))
     axes[0].bar(lines, [abs(b) for b in bias], color=["#1f77b4", "#ff7f0e", "#2ca02c"])
     axes[0].set_ylabel("|mean signed EW bias| (A)")
-    axes[0].set_title("Absolute bias: roughly constant across lines")
+    axes[0].set_title("Absolute bias: similar across lines BY COINCIDENCE\n(not one shared mechanism -- see retraction below)")
     for i, b in enumerate(bias):
         axes[0].text(i, abs(b) + 0.02, f"{b:+.2f}A", ha="center", fontsize=9)
 
@@ -357,7 +367,11 @@ def figure7_mechanism2_scale_dependence():
         axes[1].text(i, p + 2, f"{p:.0f}%", ha="center", fontsize=9)
         axes[1].text(i, 5, f"true EW={true_ew[i]:.2f}A", ha="center", fontsize=8, color="white")
 
-    fig.suptitle("Audit check: is the bias really ~constant in A while H-alpha's smaller scale explains the % gap?")
+    fig.suptitle(
+        "SUPERSEDED (2026-07-03): the 'roughly constant absolute bias' reading of this chart was retracted.\n"
+        "Na D and H-alpha biases have two separate causes (rank vs. intrinsic depth) -- see FINDINGS.md Section 5\n"
+        "and eval/fig_nad_r2_vs_bias.png for the corrected account. Numbers below are still accurate."
+    )
     fig.tight_layout()
     fig.savefig(OUT_DIR / "fig7_mechanism2_scale_dependence.png", dpi=150)
     plt.close(fig)

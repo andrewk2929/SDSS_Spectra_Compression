@@ -107,7 +107,7 @@ a known issue, not yet done.
 | `results/*_robustness_sn2.csv` | S/N≥2.0 robustness-check results |
 | `results/bootstrap_gap_cis.csv` | Subclass-level bootstrap 95% CIs on the headline rare-vs-common gap |
 | `results/task2_mean_centering_results.csv`, `results/task2_focus_subclass_ranks.csv` | Mean-centering causal control experiment (Mechanism 1) |
-| `eval/fig[1-10]_*.png`, `eval/fig_nad_*.png` | All paper figures (`eval/plots.py` documents what each shows) |
+| `eval/fig[1-10]_*.png`, `eval/fig_nad_*.png` | All paper figures. Regenerate ALL of them with `python eval/make_all_figures.py` (the single canonical entry point -- do not run `plots.py` or `generate_degeneracy_analysis.py` separately, that's what let one figure go stale before). Check whether committed figures are current with `python eval/verify_figures_current.py`. |
 | `data/manifest.csv` | SDSS DR17 query result (3000 rows); FITS files downloaded against this |
 | `data/excluded_subclasses.csv` | Stars excluded from analysis, with reasons |
 | `methods/` | Compression method implementations (PCA, Tucker variants, block-independent) |

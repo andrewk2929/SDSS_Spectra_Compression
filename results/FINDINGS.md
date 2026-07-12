@@ -718,7 +718,7 @@ width check", "Resolving whether Stage 6 ... is the same finding as Stage
 | Signed EW bias figure | `eval/fig4_signed_error_bias.png` |
 | Mechanism 1 core claim, plotted (audit) | `eval/fig5_degenerate_constant_error.png` |
 | Star-axis k-sweep, plotted (audit) | `eval/fig6_k_sweep_compressibility.png`, raw sweep saved to `results/star_axis_k_sweep.csv` |
-| Mechanism 2 scale-dependence, plotted (audit) | `eval/fig7_mechanism2_scale_dependence.png` |
+| Mechanism 2 scale-dependence, plotted (audit) -- **SUPERSEDED 2026-07-03, kept for the audit trail only; figure's own title now says so** -- for the current corrected account use the next row | `eval/fig7_mechanism2_scale_dependence.png` |
 | Contamination-artifact claims, plotted (audit) | `eval/fig8_contamination_before_after.png` |
 | NaD S/N-dependence investigation (subclass-composition artifact; K3 r2=7 driver) | `eval/fig_nad_bias_investigation.png`, `eval/fig_nad_r2_vs_bias.png` |
 | Bootstrap CIs on rare-minus-common gap (subclass-level, 1000 resamples per `experiments/task1_bootstrap.py`); only tucker_adaptive's gap excludes zero (4/5 budgets) | `results/bootstrap_gap_cis.csv`, `eval/fig9_bootstrap_gap_cis.png` |
