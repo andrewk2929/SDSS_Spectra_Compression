@@ -413,6 +413,80 @@ def figure8_contamination_before_after():
     print("Saved fig8_contamination_before_after.png")
 
 
+def figure9_bootstrap_gap_cis():
+    """Pre-publication verification, Task 1: subclass-level bootstrap 95% CIs
+    on the headline rare-minus-common gap (Section 2 / summary.md Section 3).
+    Plotted, not just tabulated, per the standing rule: this determines
+    whether the headline gap is distinguishable from zero, which changes how
+    the claim must be read."""
+    df = pd.read_csv(RESULTS_DIR / "bootstrap_gap_cis.csv")
+    methods = ["pca", "tucker_global", "tucker_adaptive", "block_independent"]
+    # small x-offset per method so error bars at the same budget don't overlap
+    offsets = {"pca": -900, "tucker_global": -300, "tucker_adaptive": 300, "block_independent": 900}
+
+    fig, ax = plt.subplots(figsize=(10, 6.5))
+    for method in methods:
+        rows = df[df["method"] == method].sort_values("n_params")
+        x = rows["n_params"] + offsets[method]
+        y = rows["observed_gap"]
+        yerr = np.vstack([y - rows["ci_b_lo"], rows["ci_b_hi"] - y])
+        ax.errorbar(
+            x, y, yerr=yerr, marker="o", linestyle="-", linewidth=1.6, capsize=4,
+            color=METHOD_COLORS[method], label=METHOD_LABELS[method],
+        )
+    ax.axhline(0, color="black", linewidth=1)
+    ax.set_xlabel("Total stored parameters")
+    ax.set_ylabel("Rare-minus-common gap (95% CI, subclass-level bootstrap, n=1000)")
+    ax.set_title(
+        "Bootstrap 95% CIs on the headline gap: only tucker_adaptive's gap is\n"
+        "distinguishable from zero at most budgets -- the other 3 methods' gaps are not\n"
+        "(subclass-level resampling; see summary.md Section 3 / FINDINGS.md Section 2 for caveats)"
+    )
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "fig9_bootstrap_gap_cis.png", dpi=150)
+    plt.close(fig)
+    print("Saved fig9_bootstrap_gap_cis.png")
+
+
+def figure10_mean_centering_causal():
+    """Pre-publication verification, Task 2: mean-centering control experiment,
+    the causal test of Mechanism 1. Plots per-subclass wavelength-mode rank
+    (r2) for the 6 focus subclasses, uncentered vs. centered, at both tested
+    budgets -- the direct visual of the claim 'centering eliminates the
+    degenerate rank-1 collapse' (required by the standing rule: no causal
+    claim without a plot)."""
+    df = pd.read_csv(RESULTS_DIR / "task2_focus_subclass_ranks.csv")
+    focus = ["F9", "F5", "K1", "A0", "G2", "K7"]
+    budgets = ["~85k", "~340k"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), sharey=True)
+    x = np.arange(len(focus))
+    width = 0.35
+    for ax, budget in zip(axes, budgets):
+        b = df[df["budget"] == budget]
+        r2_unc = [b[(b["subclass"] == sc) & (b["centering"] == "uncentered")]["r2"].values[0] for sc in focus]
+        r2_cen = [b[(b["subclass"] == sc) & (b["centering"] == "centered")]["r2"].values[0] for sc in focus]
+        ax.bar(x - width / 2, r2_unc, width, color="#d62728", label="uncentered (degenerate: r2=1)")
+        ax.bar(x + width / 2, r2_cen, width, color="#1f77b4", label="centered (non-degenerate)")
+        ax.axhline(1, color="black", linestyle=":", linewidth=1)
+        ax.set_xticks(x)
+        ax.set_xticklabels(focus)
+        ax.set_title(f"Budget {budget}")
+        ax.set_xlabel("Focus subclass (originally degenerate, uncentered)")
+    axes[0].set_ylabel("Wavelength-mode rank (r2)")
+    axes[0].legend(fontsize=8)
+    fig.suptitle(
+        "Mean-centering control experiment: causal test of Mechanism 1\n"
+        "All 6 focus subclasses are degenerate (r2=1) uncentered, at both budgets; ALL 6 become\n"
+        "non-degenerate once per-subclass mean-centering is applied (6/6 -> 0/6, both budgets)"
+    )
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "fig10_mean_centering_causal.png", dpi=150)
+    plt.close(fig)
+    print("Saved fig10_mean_centering_causal.png")
+
+
 if __name__ == "__main__":
     figure1_main_sweep()
     figure2_per_subclass_degenerate()
@@ -422,3 +496,5 @@ if __name__ == "__main__":
     figure6_k_sweep_compressibility()
     figure7_mechanism2_scale_dependence()
     figure8_contamination_before_after()
+    figure9_bootstrap_gap_cis()
+    figure10_mean_centering_causal()

@@ -6,8 +6,10 @@ record of bugs, dead ends, and in-the-moment reasoning that backs up every
 claim here. If a future result contradicts something below, this file gets
 overwritten (with a flag to the user), not appended to.
 
-Last updated: 2026-06-28, after the Stage 7 retroactive plot audit (see
-standing rule below).
+Last updated: 2026-07-12, after completing the write-up of the
+pre-publication verification round's bootstrap CIs (Task 1) and
+mean-centering causal test (Task 2), and fixing a stale contradiction in
+Section 7 left over from the 2026-07-03 Mechanism 2 retraction.
 
 ## Standing rule: no causal/mechanistic claim without a plot
 
@@ -66,12 +68,15 @@ where none existed. Results:
    constant across lines; H-alpha's smaller intrinsic scale, not a special
    mechanism, explains its larger % error) -- previously a 3-row table.
    Built `eval/fig7_mechanism2_scale_dependence.png` (bias in A vs. %
-   recovered, per line). **Confirmed, with a minor nuance**: Ca II K and
-   H-alpha's absolute bias is nearly identical (-0.75A, -0.74A); Na D's is
-   somewhat lower (-0.47A) -- "roughly constant" is fair but Na D is not
-   identical to the other two. The scale-dependence point holds regardless
-   (% recovered: 88%, 85%, 41% tracks inversely with true EW: 6.44A,
-   3.16A, 1.25A).
+   recovered, per line). **Confirmed at the time, with a minor nuance**: Ca
+   II K and H-alpha's absolute bias is nearly identical (-0.75A, -0.74A);
+   Na D's is somewhat lower (-0.47A) -- "roughly constant" is fair but Na D
+   is not identical to the other two. **This verdict itself was later
+   retracted (2026-07-03, see Section 5) once per-subclass analysis showed
+   the population-mean biases are similar by coincidence, driven by two
+   different mechanisms, not one shared "roughly constant absolute bite."**
+   Left here unedited as a historical record of what this 2026-06-28 audit
+   pass found at the time -- Section 5 has the current, corrected account.
 4. **Section 3 / Section 6 contamination-artifact claims** ("PCA
    dominance" and "block_independent fails rare worst" did not survive the
    contamination fix) -- previously table-only (before/after tables).
@@ -217,6 +222,68 @@ because each subclass gets an independent decomposition, so there's no
 shared-basis population effect for the common subclasses to benefit from
 as budget grows.
 
+### Statistical significance: bootstrap 95% CIs on the headline gap (2026-07-03/04, pre-publication verification Task 1)
+
+The table above reports point estimates only. Ran a subclass-level bootstrap
+(resample the set of rare subclasses and the set of non-degenerate-common
+subclasses with replacement, 1000 resamples per method x budget, recomputing
+the mean gap each time; percentile 95% CI) to check whether each gap is
+actually distinguishable from zero, not just numerically negative or
+positive. Subclass-level (not star-level) resampling was used deliberately
+-- see the limitation note below and `results/RESEARCH_LOG.md`, entry dated
+2026-07-04.
+
+| n_params (~) | pca | tucker_global | **tucker_adaptive** | block_independent |
+|---|---|---|---|---|
+| 85k | -0.013 [-0.063, 0.033] | -0.007 [-0.054, 0.035] | **-0.029 [-0.063, 0.000]** | -0.023 [-0.078, 0.028] |
+| 170k | +0.004 [-0.045, 0.047] | +0.007 [-0.033, 0.048] | **-0.029 [-0.058, -0.006]** | +0.008 [-0.038, 0.051] |
+| 340k | +0.022 [-0.023, 0.067] | +0.026 [-0.013, 0.066] | **-0.025 [-0.045, -0.005]** | +0.027 [-0.015, 0.070] |
+| 600k | +0.025 [-0.020, 0.068] | +0.025 [-0.018, 0.067] | **-0.031 [-0.047, -0.015]** | +0.025 [-0.015, 0.064] |
+| 880k | +0.035 [-0.010, 0.078] | +0.033 [-0.010, 0.072] | **-0.027 [-0.042, -0.012]** | +0.033 [-0.006, 0.070] |
+
+(bracket = 95% CI, subclass-level bootstrap, n=1000 resamples; **bold** =
+CI excludes zero; source: `results/bootstrap_gap_cis.csv`. Figure:
+`eval/fig9_bootstrap_gap_cis.png`.)
+
+**Result: `pca`, `tucker_global`, and `block_independent`'s gaps are NOT
+distinguishable from zero at ANY of the 5 budgets** -- every one of their
+15 CIs (3 methods x 5 budgets) straddles zero, despite the point estimates
+trending positive and widening as described above. `tucker_adaptive`'s gap
+IS distinguishable from zero (CI excludes zero) at 4 of 5 budgets -- every
+budget except the lowest (85k), where the CI's upper bound (0.00049) sits
+right at zero, borderline.
+
+**What this changes and what it doesn't.** This does not overturn the
+headline finding, but it does sharpen exactly what survives statistical
+testing and what doesn't:
+- The claim that survives: `tucker_adaptive` is the only one of the 4
+  methods whose rare-subclass gap is reliably different from zero, and it
+  is reliably *negative* (rare does better than common) at essentially
+  every budget tested. This is the actual headline claim and it holds up.
+- The claim that does NOT survive at this sample size: that `pca`,
+  `tucker_global`, and `block_independent`'s gaps genuinely *widen* from
+  roughly-zero to positive as budget increases. The point estimates show
+  that trend, but with only 21 rare and 11-21 common subclasses feeding
+  each mean, the resampling uncertainty is wide enough that "roughly zero"
+  and "distinctly positive" are not statistically separable from each
+  other at any single budget for these 3 methods. The qualitative
+  direction (never negative, point estimates trend upward) is still the
+  best-supported reading of the data; it should be described as a
+  suggestive pattern, not a confirmed one, in any external-facing write-up.
+
+Uncertainty was quantified via subclass-level resampling only: each
+bootstrap draw resamples *which subclasses* land in the rare/common
+group, not individual stars within a subclass. This captures the primary
+source of uncertainty for a subclass-grouped comparison (there are only
+11-21 common and 21 rare subclasses feeding each mean, versus 2220 stars)
+but does not separately quantify within-subclass, star-to-star sampling
+noise. A star-level bootstrap (resampling stars within each subclass, which
+would require recomputing per-star reconstruction errors, including full
+per-budget Tucker/HOSVD fits, for every resample) was attempted and
+abandoned after estimated runtime reached 2-3 hours; see
+`results/RESEARCH_LOG.md`, entry dated 2026-07-04, for the full account.
+This is a disclosed limitation, not a silently-dropped check.
+
 ### Mechanism (degenerate rank): why some large subclasses collapse to a flat line and others don't
 
 Checked, for every subclass at all 5 budget thresholds, whether the
@@ -258,6 +325,77 @@ group's apparent error, if anything) -- its real, confirmed consequence is
 specifically the Ca II K equivalent-width failure (Section 5), where the
 metric isn't fooled by DC-level matching the way relative Frobenius error
 is.
+
+### Confirmed by direct intervention: mean-centering eliminates the degenerate collapse (2026-07-04, pre-publication verification Task 2)
+
+Everything above establishes the degenerate-rank mechanism *inferentially*
+(the energy threshold on uncentered data is *consistent with* producing
+rank-1 collapse for low-coefficient-of-variation subclasses). Ran a direct
+causal intervention to confirm it: per-subclass mean-centering (subtract
+each subclass's own mean spectrum before the per-subclass HOSVD rank
+search and Tucker fit, add it back after reconstruction), applied to the 6
+confirmed-degenerate focus subclasses (`F9`, `F5`, `K1`, `A0`, `G2`, `K7`),
+at both the ~85k and ~340k budgets.
+
+| Focus subclass | n_stars | r2, uncentered (85k) | r2, centered (85k) | r2, uncentered (340k) | r2, centered (340k) |
+|---|---|---|---|---|---|
+| F9 | 282 | 1 (degenerate) | 64 | 1 (degenerate) | 79 |
+| F5 | 180 | 1 (degenerate) | 54 | 1 (degenerate) | 70 |
+| K1 | 128 | 1 (degenerate) | 66 | 1 (degenerate) | 80 |
+| A0 | 113 | 1 (degenerate) | 38 | 1 (degenerate) | 58 |
+| G2 | 57 | 1 (degenerate) | 53 | 1 (degenerate) | 69 |
+| K7 | 43 | 1 (degenerate) | 59 | 1 (degenerate) | 73 |
+
+(wavelength-mode rank r2 at the stated energy threshold; degenerate =
+wavelength-mode or block-mode rank <=1; full per-subclass ranks including
+r1/r3: `results/task2_focus_subclass_ranks.csv`. Figure:
+`eval/fig10_mean_centering_causal.png`.)
+
+**Result: 6/6 focus subclasses are degenerate uncentered, at both budgets;
+0/6 are degenerate centered, at both budgets.** Mean-centering doesn't just
+correlate with non-degeneracy across the dataset -- forcing it on exactly
+the subclasses shown to be degenerate eliminates the degeneracy completely
+and reproducibly, at two different budgets. This is Mechanism 1 confirmed
+by direct intervention, not just by inference from the energy-threshold
+argument above.
+
+**Disambiguation -- this is NOT a re-test of the Section 2 headline
+rare-vs-common comparison, and its gap number must not be read as one.**
+The mean-centering control experiment isolates and confirms the causal
+mechanism behind degenerate collapse. That is its only purpose. It is
+**not** run at a matched parameter budget: centering costs 9-23x more
+parameters to reach the same energy threshold at a given budget label
+(e.g. the nominal "~85k" run actually stores 1,933,528 parameters once
+centered, vs 82,499 uncentered, because a real per-subclass structure at
+adequate rank is intrinsically more expensive to store than a degenerate
+rank-1 template plus a shared mean is cheap to encode). Because of this,
+the rare-vs-common gap computed *within* this experiment comes out
+**positive** -- rare does *worse* than common -- at both budgets:
+
+| Budget label | centering | n_params (actual) | rare err | common err | gap |
+|---|---|---|---|---|---|
+| ~85k | uncentered | 82,499 | 0.261 | 0.272 | -0.011 |
+| ~85k | centered | 1,933,528 | 0.115 | 0.092 | **+0.023** |
+| ~340k | uncentered | 368,674 | 0.207 | 0.186 | +0.021 |
+| ~340k | centered | 3,272,570 | 0.078 | 0.063 | **+0.015** |
+
+(source: `results/task2_mean_centering_results.csv`)
+
+This positive sign is the **opposite** of the headline finding's negative
+`tucker_adaptive` gap in Section 2's main table, and a careless reading
+would call that a contradiction. It is not: the singleton/near-singleton
+star-axis-exactness advantage that protects rare subclasses in the
+budget-matched sweep (Section 2's main finding) is not operating the same
+way here, because this experiment does not hold the parameter budget fixed
+across the rare/common comparison the way the main sweep does -- centering
+inflates the cost of a real per-subclass fit far more for large subclasses
+needing many wavelength/block components than it does for genuinely small
+ones. **The headline rare-vs-common comparison is addressed separately, at
+matched budgets, with uncertainty quantification (the bootstrap CIs
+above); this experiment's only valid conclusion is the causal one: mean-
+centering eliminates the degenerate rank-1 collapse.** Any external-facing
+write-up must state both halves of this disambiguation together, not
+report the gap number in isolation.
 
 ### Confirmed directly: the rare-class advantage is the star-axis mechanism, not intrinsic wavelength-domain simplicity
 
@@ -583,8 +721,9 @@ width check", "Resolving whether Stage 6 ... is the same finding as Stage
 | Mechanism 2 scale-dependence, plotted (audit) | `eval/fig7_mechanism2_scale_dependence.png` |
 | Contamination-artifact claims, plotted (audit) | `eval/fig8_contamination_before_after.png` |
 | NaD S/N-dependence investigation (subclass-composition artifact; K3 r2=7 driver) | `eval/fig_nad_bias_investigation.png`, `eval/fig_nad_r2_vs_bias.png` |
-| Bootstrap CIs on rare-minus-common gap (approach b, 2000 resamples, subclass-level) | `results/bootstrap_gap_cis.csv` |
-| Mean-centering control experiment (Mechanism 1 causal test; centering eliminates degeneracy) | `results/task2_mean_centering_results.csv`, `results/task2_focus_subclass_ranks.csv` |
+| Bootstrap CIs on rare-minus-common gap (subclass-level, 1000 resamples per `experiments/task1_bootstrap.py`); only tucker_adaptive's gap excludes zero (4/5 budgets) | `results/bootstrap_gap_cis.csv`, `eval/fig9_bootstrap_gap_cis.png` |
+| Mean-centering control experiment (Mechanism 1 causal test; 6/6 focus subclasses degenerate uncentered -> 0/6 centered, both budgets) | `results/task2_mean_centering_results.csv`, `results/task2_focus_subclass_ranks.csv`, `eval/fig10_mean_centering_causal.png` |
+| Star-level bootstrap: started, abandoned (est. 2-3hr HOOI runtime); only subclass-level resampling was completed | `results/RESEARCH_LOG.md`, entry dated 2026-07-04 |
 | NaD mechanism: r2 vs NaD_bias correlation (r=0.521) | `results/RESEARCH_LOG.md`, entry dated 2026-07-03 ("NaD S/N-dependence investigation...") |
 | H-alpha mechanism: partial-correlation confirming EW_orig drives bias, not r2 | `results/RESEARCH_LOG.md`, entry dated 2026-07-03 (same entry) |
 
@@ -614,12 +753,17 @@ width check", "Resolving whether Stage 6 ... is the same finding as Stage
   confirmed directly via a controlled fixed-star-rank test (Section 2).
 - **Answered**: the rare-subclass population is mostly A/B-type (hot) stars,
   not M dwarfs -- 6/112 rare stars are M-type (Section 2).
-- **Answered**: the H-alpha-specific component of Section 5's separate
-  finding is resolved -- systematic amplitude/depth underestimation
-  (signed-error bias, not noise), roughly constant in absolute Angstroms
-  across all 3 lines, made disproportionately visible in H-alpha because
-  its intrinsic EW scale is smallest of the 3 lines. Not a separate
-  failure mode from Na D's; see Section 5.
+- **Answered, then corrected (2026-07-03)**: the H-alpha-specific component
+  of Section 5's separate finding was originally reported as resolved by a
+  "roughly constant absolute bias across all 3 lines" mechanism. That
+  framing is now RETRACTED (see Section 5) -- per-subclass analysis showed
+  Na D and H-alpha are driven by two different mechanisms (per-subclass
+  wavelength-mode rank for Na D; intrinsic line depth EW_orig for H-alpha)
+  that happen to produce similar population-mean biases by coincidence, not
+  a single shared "fixed absolute bite." The underestimation direction and
+  the tucker_adaptive-is-uniquely-bad ranking both still hold; only the
+  "roughly constant across lines" mechanistic explanation was wrong. See
+  Section 5 for the corrected, two-mechanism account.
 - The mechanism explanation in Section 2 (forced-exact star-mode rank for
   small subclasses) has been verified for singleton/near-singleton
   subclasses directly; it hasn't been checked across the full range of

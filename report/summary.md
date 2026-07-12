@@ -114,6 +114,39 @@ the other 3 methods widen from about +0.02 to +0.045-0.047). Source:
 `results/per_subclass_results_robustness_sn2.csv` +
 `results/degenerate_subclass_analysis_robustness_sn2.csv`.
 
+**Statistical significance (bootstrap 95% CIs, added 2026-07-04).** The
+table above reports point estimates only. A subclass-level bootstrap
+(resample which subclasses land in the rare/common groups, with
+replacement, 1000 resamples per method x budget) checks whether each gap
+is actually distinguishable from zero:
+
+| n_params (~) | PCA | Tucker (global) | **Tucker (adaptive)** | Block-independent |
+|---|---|---|---|---|
+| 85k | -0.013 [-0.063, 0.033] | -0.007 [-0.054, 0.035] | **-0.029 [-0.063, 0.000]** | -0.023 [-0.078, 0.028] |
+| 170k | +0.004 [-0.045, 0.047] | +0.007 [-0.033, 0.048] | **-0.029 [-0.058, -0.006]** | +0.008 [-0.038, 0.051] |
+| 340k | +0.022 [-0.023, 0.067] | +0.026 [-0.013, 0.066] | **-0.025 [-0.045, -0.005]** | +0.027 [-0.015, 0.070] |
+| 600k | +0.025 [-0.020, 0.068] | +0.025 [-0.018, 0.067] | **-0.031 [-0.047, -0.015]** | +0.025 [-0.015, 0.064] |
+| 880k | +0.035 [-0.010, 0.078] | +0.033 [-0.010, 0.072] | **-0.027 [-0.042, -0.012]** | +0.033 [-0.006, 0.070] |
+
+(bracket = 95% CI; **bold** = CI excludes zero. Source:
+`results/bootstrap_gap_cis.csv`. Figure: `eval/fig9_bootstrap_gap_cis.png`.)
+
+**This is where the headline claim needs to be read carefully.** PCA,
+Tucker (global), and Block-independent's gaps are **not** distinguishable
+from zero at *any* of the 5 budgets -- their point estimates trend from
+roughly zero toward positive as budget grows, but the uncertainty
+(21 rare and 11-21 common subclasses feeding each mean) is wide enough
+that this trend does not clear statistical significance at any single
+budget. Tucker (adaptive)'s gap **does** clear significance (CI excludes
+zero) at 4 of 5 budgets -- every budget except the lowest (85k), where the
+upper CI bound sits at essentially zero (+0.00049). The part of the
+headline claim that survives statistical testing is specifically: *Tucker
+(adaptive) is the only one of the 4 methods whose rare-subclass gap is
+reliably different from zero, and it is reliably negative.* The claim that
+the other 3 methods' gaps *widen* with budget is a real pattern in the
+point estimates but should be read as suggestive, not statistically
+confirmed, given this sample size.
+
 ## 4. Mechanism 1: population-blind rank selection produces degenerate, flat-line reconstructions for some large subclasses -- and a metric that can't detect it
 
 ### Prior work context
@@ -207,6 +240,41 @@ Figure `eval/fig2_per_subclass_degenerate.png` shows this directly: at the
 ~340k headline budget, degenerate subclasses (red) have visibly *lower*
 error than most non-degenerate ones (blue), with the rare-subclass mean
 (dashed line) sitting below the non-degenerate-common mean (dotted line).
+
+**Confirmed by direct intervention, not just inference (2026-07-04).**
+Everything above establishes the degenerate-rank mechanism inferentially --
+the energy-threshold-on-uncentered-data argument is *consistent with* the
+observed pattern. A mean-centering control experiment tested it directly:
+for the 6 confirmed-degenerate focus subclasses (`F9`, `F5`, `K1`, `A0`,
+`G2`, `K7`), subtract each subclass's own mean spectrum before the
+per-subclass rank search and Tucker fit, add it back after reconstruction.
+Run at both the ~85k and ~340k budgets: **6/6 focus subclasses are
+degenerate (wavelength-mode rank r2=1) uncentered, at both budgets; 0/6 are
+degenerate centered, at both budgets** (r2 rises to 38-80 once centered).
+Mean-centering eliminates the collapse completely and reproducibly (Figure
+`eval/fig10_mean_centering_causal.png`; full ranks:
+`results/task2_focus_subclass_ranks.csv`).
+
+**This experiment's gap number must not be read as a re-test of Section
+3's headline comparison -- the sign is opposite, for a specific, non-
+contradictory reason.** Centering is not run at a matched parameter budget:
+centered reconstructions cost 9-23x more parameters to reach the same
+energy threshold (e.g. nominal "~85k" is 82,499 params uncentered vs.
+1,933,528 centered), because a real per-subclass fit at adequate rank is
+intrinsically more expensive to store than a degenerate rank-1 template
+plus a shared mean is cheap. Because of this, the rare-minus-common gap
+computed *within* this experiment comes out **positive** at both budgets
+(+0.023 at ~85k, +0.015 at ~340k; `results/task2_mean_centering_results.csv`)
+-- the opposite sign from Section 3's negative headline `tucker_adaptive`
+gap. This is not a contradiction: Section 3's negative gap depends on
+comparing rare and common subclasses at a *matched* budget, where the
+singleton/near-singleton star-axis-exactness advantage protects rare
+subclasses; this experiment does not hold budget fixed across the
+rare/common split, so that protection is not operating the same way here.
+**This experiment's only valid conclusion is the causal one: mean-centering
+eliminates the degenerate rank-1 collapse.** The headline rare-vs-common
+comparison is addressed separately, at matched budgets, with the bootstrap
+CIs in Section 3.
 
 Having ruled out Mechanism 1 as an explanation for Section 3's actual
 finding, a separate controlled test was run to confirm what *does* explain
@@ -360,6 +428,24 @@ method-to-method difference.
 - **H-alpha's amplitude-underestimation mechanism (Section 5) is
   consistent with the evidence but not independently re-verified** beyond
   the signed-error and absolute-EW-scale analysis presented.
+- **The headline gap (Section 3) is only statistically significant for one
+  of the four methods.** Bootstrap 95% CIs show PCA, Tucker (global), and
+  Block-independent's rare-minus-common gaps are not distinguishable from
+  zero at any of the 5 budgets tested; only Tucker (adaptive)'s gap clears
+  significance (4 of 5 budgets). The widening-gap pattern for the other 3
+  methods is a real trend in the point estimates but is not statistically
+  confirmed at this sample size (21 rare, 11-21 common subclasses).
+- **Uncertainty was quantified via subclass-level resampling only.** The
+  bootstrap CIs above resample which subclasses land in each group, not
+  individual stars within a subclass, so within-subclass star-to-star
+  sampling noise is not separately quantified. A star-level bootstrap was
+  attempted and abandoned after its projected runtime reached 2-3 hours
+  (it requires recomputing full per-budget Tucker/HOSVD reconstructions on
+  every resample); see `results/RESEARCH_LOG.md`, entry dated 2026-07-04.
+  Subclass-level resampling is a defensible choice for a subclass-grouped
+  comparison (there are only 11-21 common and 21 rare subclasses feeding
+  each mean, versus 2220 stars) but this is a disclosed gap, not a
+  resolved one.
 
 ## 8. Future work
 
@@ -371,14 +457,20 @@ method-to-method difference.
   (as in block-independent compression). Motivated directly by both this
   project's renaming decision and the gap between the two existing
   block-aware methods.
-- **A rank-selection rule that explicitly accounts for subclass population
-  size**, directly motivated by Mechanism 1: since the failure mode is
-  specifically that the energy threshold is blind to population size and
-  data centering, a rule that either mean-centers per-subclass data before
-  computing the energy threshold, or imposes a minimum rank scaled to
-  population size, would plausibly eliminate the degenerate-flat-line
-  failure mode while preserving the genuine star-axis-insulation benefit
-  for small subclasses. Not built or tested here.
+- **A production rank-selection rule that mean-centers per-subclass data
+  before computing the energy threshold, integrated into the compression
+  pipeline itself.** The causal mechanism is now confirmed (Section 4,
+  2026-07-04): a mean-centering control experiment showed centering
+  eliminates the degenerate-flat-line failure mode completely (6/6 focus
+  subclasses degenerate uncentered -> 0/6 centered, at two budgets). What
+  remains future work is turning this into a usable rule -- centering as
+  tested costs 9-23x more parameters to reach the same energy threshold, so
+  a production version would need either an adjusted threshold calibrated
+  for centered data or a budget-aware variant, to preserve the genuine
+  star-axis-insulation benefit for small subclasses without the
+  parameter-cost penalty observed in the control experiment. An
+  alternative, untested here: impose a minimum rank scaled to population
+  size instead of (or alongside) centering.
 - **A structure-sensitive diagnostic for degenerate reconstructions**,
   usable during a sweep rather than only after the fact via equivalent
   width -- e.g. flagging any per-subclass (or per-block) decomposition

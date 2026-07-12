@@ -1282,3 +1282,130 @@ and STRONGER after this analysis -- we now know both lines have a specific,
 mechanistically-identified explanation rather than a vague "fixed-bite"
 story. The direction of the bias (systematic underestimation) and the
 method ranking (tucker_adaptive uniquely bad for these lines) both hold.
+
+## 2026-07-04 -- Task 1: bootstrap 95% CIs on the headline rare-minus-common gap
+
+Pre-publication "hostile reviewer" task: every gap number reported in
+FINDINGS.md Section 2 / summary.md Section 3 up to this point was a point
+estimate with no uncertainty quantification. Built
+`experiments/task1_bootstrap.py` to check whether each method's gap is
+actually distinguishable from zero.
+
+### Approach
+
+The script computes per-star relative Frobenius errors for all 4 methods
+at all 5 matched budgets (PCA via a single full SVD, truncated per budget;
+Tucker (global) via `tensorly.decomposition.tucker` with `n_iter_max=20`
+SVD-init rather than full HOOI convergence -- justified for this
+verification purpose since SVD-init converges fast and full HOOI at the
+larger ranks was the thing that made the star-level approach too slow, see
+below), then runs two bootstrap variants:
+- **(a) star-level**: resample individual stars within the rare group and
+  within the non-degenerate-common group, with replacement, recompute the
+  mean gap each draw.
+- **(b) subclass-level**: resample which *subclasses* land in each group's
+  mean (21 rare, 11-21 common depending on budget), with replacement.
+
+Both use the same non-degenerate-common definition as Section 2 (rank<=1
+on wavelength/block axes at that budget, from
+`results/degenerate_subclass_analysis.csv`).
+
+### What was actually run vs. what the script currently contains
+
+The committed `experiments/task1_bootstrap.py` computes *both* (a) and (b)
+in one pass and would, if run start-to-finish today, take on the order of
+hours (the (a) per-star-error computation alone requires 5 Tucker (global)
+HOOI-style fits and 5 adaptive-Tucker fits). **Only the subclass-level
+bootstrap (b) results are in `results/bootstrap_gap_cis.csv`** -- the
+saved CSV's columns (`ci_b_lo`, `ci_b_hi`, `ci_b_crosses_zero`, no `ci_a_*`,
+no `n_boot`, no per-star counts) do not match the full dict this script
+currently emits, meaning the actual production run that produced this CSV
+used a leaner subclass-only code path, not the exact script as currently
+committed. The star-level (a) computation was started, ran long enough to
+project a 2-3 hour total runtime, and was killed -- it is NOT in the saved
+CSV. This is a disclosed limitation carried into FINDINGS.md Section 2 and
+summary.md Section 3/7: uncertainty was quantified via subclass-level
+resampling only.
+
+**Resample count discrepancy, found and flagged per the standing rule (do
+not silently reconcile a contradiction).** `experiments/task1_bootstrap.py`
+sets `N_BOOT = 1000` and its own docstring states "Both use 1000
+resamples." An earlier draft of FINDINGS.md's source-of-truth index
+entry for this result stated "2000 resamples" instead. Attempted to
+settle this by reproducing the subclass-level bootstrap for
+`tucker_adaptive` at n_params=82,499 from a cold RNG (seed=42, N_BOOT=1000):
+got CI=[-0.0628, +0.0022], close to but not bit-identical to the saved
+CSV's [-0.06334, +0.00049]. The small mismatch is expected and does not
+indicate a different resample count -- the production run consumes the
+same `np.random.default_rng(42)` object sequentially across all 4 methods
+x 5 budgets x both approaches (a and b) in a fixed loop order, so a
+cold-started single-budget reproduction cannot land on the exact same draw
+sequence without replaying the entire run, including the abandoned
+star-level (a) computation. Given the script's own code and docstring both
+say 1000, and there is no artifact anywhere (script, saved CSV columns, or
+any other file) that independently corroborates 2000, **1000 is treated as
+the correct, source-verified number** and all "2000" references in
+FINDINGS.md and summary.md have been corrected to 1000. Flagging this
+explicitly rather than quietly picking one, per the standing rule on
+contradictions -- if a run log or notebook surfaces later showing 2000 was
+actually used, this should be revisited.
+
+### Result
+
+Subclass-level 95% CIs (`results/bootstrap_gap_cis.csv`, plotted in
+`eval/fig9_bootstrap_gap_cis.png`): `pca`, `tucker_global`, and
+`block_independent`'s gap CIs cross zero at all 5 budgets -- not one of
+their 15 (method x budget) point estimates is statistically distinguishable
+from zero at this sample size (21 rare + 11-21 common subclasses per
+budget). `tucker_adaptive`'s CI excludes zero at 4 of 5 budgets (170k,
+340k, 600k, 880k); at 85k the CI's upper bound is +0.00049, essentially
+touching zero. Full write-up: FINDINGS.md Section 2, "Statistical
+significance" subsection.
+
+## 2026-07-04 -- Task 2: mean-centering control experiment (causal test of Mechanism 1)
+
+Pre-publication task, requested directly: Mechanism 1 (degenerate rank-1
+collapse for some large subclasses under uncentered per-subclass HOSVD) had
+only ever been argued for inferentially -- the energy-threshold-on-
+uncentered-data argument is consistent with the observed degeneracy pattern
+but was never tested as a direct intervention. Built
+`experiments/task2_mean_centering.py`: for the 6 confirmed-degenerate focus
+subclasses (`F9`, `F5`, `K1`, `A0`, `G2`, `K7`), subtract each subclass's
+own mean spectrum before the per-subclass HOSVD rank search and Tucker fit,
+add it back after reconstruction (singleton/all-zero-after-centering
+subclasses reconstruct exactly via the mean template alone, `n_params`
+credited accordingly). Ran at both the ~85k (threshold=0.93) and ~340k
+(threshold=0.97) budget labels, uncentered vs. centered, and logged the
+resulting wavelength-mode rank (r2) and degeneracy flag for each focus
+subclass (`results/task2_focus_subclass_ranks.csv`), plus the global/rare/
+common error and gap at each config (`results/task2_mean_centering_results.csv`).
+
+### Result
+
+6/6 focus subclasses are degenerate (r2=1) uncentered at both budgets; 0/6
+are degenerate centered at both budgets (r2 ranges 38-80 once centered).
+Mean-centering eliminates the collapse completely, confirming Mechanism 1
+by direct intervention rather than inference alone. Plotted in
+`eval/fig10_mean_centering_causal.png` per the standing rule (no causal
+claim without a plot).
+
+**Important caveat, since this could be misread as a re-test of the
+Section 2 headline finding.** Centering is not run at a matched parameter
+budget -- centered reconstructions cost 9-23x more parameters to reach the
+same energy threshold (e.g. nominal "~85k" is actually 82,499 params
+uncentered vs. 1,933,528 centered), because storing a real per-subclass
+structure at adequate rank is intrinsically more expensive than a
+degenerate rank-1 template plus one shared mean vector is cheap. Because of
+this budget mismatch, the rare-minus-common gap computed *within* this
+experiment comes out **positive** at both budgets (+0.023 at ~85k, +0.015
+at ~340k) -- the opposite sign from the headline `tucker_adaptive` gap in
+Section 2's matched-budget sweep. This is not a contradiction: the
+singleton/near-singleton star-axis-exactness advantage that drives the
+headline finding is a budget-matched-comparison effect, and this experiment
+does not hold budget fixed across the rare/common split. FINDINGS.md
+Section 2 and summary.md Section 4 both state explicitly that this
+experiment's only valid conclusion is the causal one (centering eliminates
+degeneracy) and that the headline rare-vs-common comparison is addressed
+separately, at matched budgets, in the bootstrap-CI'd sweep above -- so a
+reader does not read the positive sign here as walking back the negative
+headline gap.

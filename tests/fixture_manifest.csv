@@ -1,0 +1,92 @@
+plate,mjd,fiberID,subclass,sn_median,local_fits_path
+1001,54000,1,F9,12.5,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0001.fits
+1001,54000,2,F9,18.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0002.fits
+1001,54000,3,F9,25.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0003.fits
+1001,54000,4,F9,34.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0004.fits
+1001,54000,5,F9,45.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0005.fits
+1001,54000,6,F9,61.2,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0006.fits
+1001,54000,7,F9,8.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0007.fits
+1001,54000,8,F9,5.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0008.fits
+1001,54000,9,F9,77.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0009.fits
+1001,54000,10,F9,50.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0010.fits
+1001,54000,11,F5,14.2,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0011.fits
+1001,54000,12,F5,22.9,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0012.fits
+1001,54000,13,F5,31.6,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0013.fits
+1001,54000,14,F5,40.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0014.fits
+1001,54000,15,F5,55.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0015.fits
+1001,54000,16,F5,9.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0016.fits
+1001,54000,17,F5,6.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0017.fits
+1001,54000,18,F5,88.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0018.fits
+1001,54000,21,A0,10.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0021.fits
+1001,54000,22,A0,20.5,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0022.fits
+1001,54000,23,A0,33.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0023.fits
+1001,54000,24,A0,48.9,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0024.fits
+1001,54000,25,A0,62.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0025.fits
+1001,54000,26,A0,7.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1001-54000-0026.fits
+1002,54100,31,M5,3.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0031.fits
+1002,54100,32,M5,5.9,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0032.fits
+1002,54100,33,M5,8.2,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0033.fits
+1002,54100,34,M5,12.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0034.fits
+1002,54100,35,M5,16.5,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0035.fits
+1002,54100,36,M5,2.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0036.fits
+1002,54100,37,M5,23.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0037.fits
+1002,54100,41,K3,13.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0041.fits
+1002,54100,42,K3,21.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0042.fits
+1002,54100,43,K3,30.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0043.fits
+1002,54100,44,K3,42.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0044.fits
+1002,54100,45,K3,58.6,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0045.fits
+1002,54100,46,K3,9.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0046.fits
+1002,54100,47,K3,70.2,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0047.fits
+1002,54100,51,K5,11.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0051.fits
+1002,54100,52,K5,19.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0052.fits
+1002,54100,53,K5,28.5,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0053.fits
+1002,54100,54,K5,37.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0054.fits
+1002,54100,55,K5,52.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0055.fits
+1002,54100,56,K5,6.9,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0056.fits
+1002,54100,61,G2,15.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0061.fits
+1002,54100,62,G2,24.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0062.fits
+1002,54100,63,G2,35.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0063.fits
+1002,54100,64,G2,49.2,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0064.fits
+1002,54100,65,G2,8.6,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1002-54100-0065.fits
+1003,54200,71,M3,4.5,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0071.fits
+1003,54200,72,M3,7.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0072.fits
+1003,54200,73,M3,11.9,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0073.fits
+1003,54200,74,M3,19.6,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0074.fits
+1003,54200,81,M1,3.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0081.fits
+1003,54200,82,M1,6.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0082.fits
+1003,54200,83,M1,10.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0083.fits
+1003,54200,84,M1,18.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0084.fits
+1003,54200,91,K1,14.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0091.fits
+1003,54200,92,K1,25.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0092.fits
+1003,54200,93,K1,38.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0093.fits
+1003,54200,101,G8,16.2,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0101.fits
+1003,54200,102,G8,27.5,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0102.fits
+1003,54200,103,G8,39.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0103.fits
+1003,54200,105,sdF8,14.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0105.fits
+1003,54200,106,sdF8,22.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0106.fits
+1003,54200,107,sd:K2,18.9,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0107.fits
+1003,54200,108,sd:K2,31.5,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0108.fits
+1003,54200,111,F0IV (81937),33.2,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0111.fits
+1003,54200,112,F0IV (81937),21.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0112.fits
+1003,54200,113,F0IV (81937),14.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0113.fits
+1003,54200,121,K3V (32147),29.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0121.fits
+1003,54200,122,K3V (32147),41.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0122.fits
+1003,54200,123,K3V (32147),15.6,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0123.fits
+1003,54200,131,M5III (221615),6.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0131.fits
+1003,54200,132,M5III (221615),11.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0132.fits
+1003,54200,133,M4.5:III (123657),5.2,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1003-54200-0133.fits
+1004,54300,141,B5,18.9,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0141.fits
+1004,54300,142,B5,28.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0142.fits
+1004,54300,143,B5,9.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0143.fits
+1004,54300,151,A5,22.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0151.fits
+1004,54300,152,A5,35.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0152.fits
+1004,54300,161,F3/F5V (30743),15.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0161.fits
+1004,54300,162,F3/F5V (30743),22.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0162.fits
+1004,54300,171,WDcooler,2.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0171.fits
+1004,54300,172,WDcooler,5.8,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0172.fits
+1004,54300,173,CV,0.9,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0173.fits
+1004,54300,181,OB,8.1,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0181.fits
+1004,54300,191,K5,0.4,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0191.fits
+1004,54300,192,G2,0.7,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0192.fits
+1004,54300,201,F9,12.0,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0201.fits
+1004,54300,202,M5,8.3,/Users/aklaptop/Downloads/Developer/Research/Spectra_Compression/tests/fixture_cache/spec-1004-54300-0202.fits
