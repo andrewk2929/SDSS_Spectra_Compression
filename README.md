@@ -159,6 +159,16 @@ direct causal (mean-centering) test of the degenerate-rank mechanism.
 All corrections are documented in `results/RESEARCH_LOG.md`; the current
 corrected understanding is in `results/FINDINGS.md`.
 
+## Known issues
+
+**[`KNOWN_ISSUES.md`](KNOWN_ISSUES.md)** is a public, honest list of code
+robustness gaps found during a pre-publication QA pass — edge-case crashes,
+missing input validation, and similar — that were deliberately deferred
+because none of them touch any number reported in `report/summary.md` or
+`results/FINDINGS.md` (each was checked directly against the real dataset
+and confirmed not to have fired). Worth reading before extending this
+pipeline to a different dataset.
+
 ## References
 
 Full citations in `report/summary.md` → References. Key:

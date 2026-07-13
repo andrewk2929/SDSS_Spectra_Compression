@@ -1521,3 +1521,75 @@ of gap "make the reproducibility claim true" exists to catch. Found only
 because Phase 2 required actually cloning the repo and running the full
 pipeline end to end, rather than trusting that a script which "looks
 right" produces the numbers next to it.
+
+## 2026-07-13 -- Phase 3: provenance columns and clear-before-write, so QA Issue 2 can't bite again
+
+Pre-publication repo-hardening task, final phase: `results/sweep_results.csv`
+and `results/per_subclass_results.csv` are append-only and already mix 3
+incompatible eras (the Stage 4 checkpoint's 100-star subset, the
+pre-contamination-fix 2306-star era, the current 2220-star era). Every
+number published so far has been verified correct against this file
+regardless (exact-`n_params`-match happens not to collide across eras --
+checked directly, more than once, this session) but that was a coincidence
+of the specific numbers involved, not a structural guarantee. A reviewer
+asking "how do I know which rows are which" had no column-based answer
+before this entry.
+
+### What changed
+
+**Schema**: added a `dataset_version` column (short tags:
+`sn1.0_skymasked_2220` for the current main dataset, `contaminated_pre_fix_2306`
+for the pre-fix era, `checkpoint_100subset` for the Stage 4 checkpoint,
+`sn2.0` for the S/N>=2.0 robustness subset) to every results CSV the
+pipeline writes. `results/per_subclass_results.csv` and
+`results/per_subclass_results_robustness_sn2.csv` didn't have an `n_stars`
+column at all before this -- added, backfilled by joining against
+`sweep_results.csv` on `(method, n_params_stored)` for the rows where that
+join is unambiguous (it is, for 100% of existing rows -- verified, not
+assumed: every `(method, n_params_stored)` pair in `per_subclass_results.csv`
+matched exactly one `sweep_results.csv` row before the join was trusted).
+Historical per-subclass rows never had a per-row timestamp recorded, so
+`timestamp` was left blank for backfilled rows rather than fabricated --
+disclosed here, not guessed at.
+
+**Write path**: added `methods/common.py::clear_previous_run(path,
+dataset_version)`, called once at the start of each sweep stage
+(`run_comparison.py`, `robustness_sn2.py`, `stage4_checkpoint.py`) before
+its own logging calls. It deletes only the rows already tagged with that
+exact `dataset_version` from the target CSV, then lets the normal
+per-row append proceed for the rest of that run -- so re-running a stage
+replaces its own prior output cleanly instead of appending a duplicate
+copy (the exact mechanism that broke `figure2_per_subclass_degenerate`
+and inflated `task1_bootstrap.py`'s row count during the Phase 2
+fresh-clone test), while leaving OTHER eras' rows (the checkpoint subset,
+the pre-fix comparison data) untouched, since those are kept deliberately
+for historical/comparison purposes and must not be silently deleted by an
+unrelated stage's re-run. Unit-tested directly: seeded a CSV with rows
+from 3 different `dataset_version` tags, cleared one, confirmed exactly
+the matching rows were removed and the other two tags' rows survived
+untouched.
+
+### Re-verification
+
+Backfill ran with a hard assertion that every row's era was unambiguously
+determinable (no guessing) -- passed on the first try, no unknown rows.
+After backfilling, recomputed the Section 2 headline gap table filtering
+by the new `dataset_version` column instead of the old exact-`n_params`
+coincidence: all 20 values matched the published table exactly. Re-ran
+`experiments/task1_bootstrap.py` and `experiments/generate_degeneracy_analysis.py`
+against the backfilled files and diffed their output against the
+pre-backfill versions: byte-identical. Re-ran `eval/verify_figures_current.py`:
+all 12 committed figures still current. No published number moved.
+
+### What this does not fix
+
+The append-only *files* still exist (their content is provenance-tagged
+and cleared per-version now, not restructured); a truly different dataset
+sharing an exact `(method, n_params_stored)` pair with an existing era
+would still need the `dataset_version` column to disambiguate rather than
+relying on an accidental non-collision -- which is now possible, where
+before it was not. The remaining crash-hardening items from the QA pass
+(empty manifests, NaN subclasses, zero-norm inputs, and similar edge
+cases that don't touch any published number) are deliberately deferred and
+documented publicly in `KNOWN_ISSUES.md`, linked from the README, rather
+than fixed here or silently left undocumented.

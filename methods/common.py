@@ -5,10 +5,11 @@ section 1 (per-run metadata) and section 2 (accuracy metrics).
 """
 
 import csv
-from dataclasses import dataclass, asdict, field
+from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pandas as pd
 import numpy as np
 
 RESULTS_DIR = Path(__file__).parent.parent / "results"
@@ -29,9 +30,34 @@ class RunRecord:
     rmse_global: float
     relative_frobenius_error: float
     snr_db: float
+    dataset_version: str = ""
     energy_threshold: str = ""
     block_boundaries: str = ""
     random_seed: str = "deterministic"
+
+
+def clear_previous_run(path: Path, dataset_version: str, version_column: str = "dataset_version") -> None:
+    """Delete any existing rows tagged with this exact dataset_version before
+    a fresh run appends its own rows for that version.
+
+    Root-cause fix for QA Issue 2 (results CSVs are append-only, so
+    re-running a stage on top of an already-populated file blindly appends
+    a second copy of the same era's rows rather than replacing them --
+    this is what broke figure2_per_subclass_degenerate and
+    task1_bootstrap.py's reproducibility, see results/RESEARCH_LOG.md,
+    2026-07-13 entry). Scoped to ONE dataset_version at a time, not a blanket
+    truncate: other eras' rows (the Stage 4 checkpoint subset, the
+    pre-contamination-fix comparison data) are deliberately kept for
+    historical/comparison purposes and must not be deleted by a re-run of
+    an unrelated stage.
+    """
+    if not path.exists():
+        return
+    df = pd.read_csv(path)
+    if version_column not in df.columns or dataset_version not in set(df[version_column]):
+        return
+    df = df[df[version_column] != dataset_version]
+    df.to_csv(path, index=False)
 
 
 def now_iso() -> str:

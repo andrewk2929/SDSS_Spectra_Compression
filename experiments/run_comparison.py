@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "methods"))
-from common import RunRecord, compute_metrics, log_run, now_iso  # noqa: E402
+from common import RunRecord, compute_metrics, log_run, now_iso, clear_previous_run  # noqa: E402
 from pca_baseline import pca_compress  # noqa: E402
 from tucker_global import tucker_compress  # noqa: E402
 from tucker_adaptive import adaptive_tucker_compress  # noqa: E402
@@ -39,6 +39,13 @@ ANOMALIES_PATH = RESULTS_DIR / "ANOMALIES.md"
 
 TARGET_BUDGETS = [85_000, 170_000, 340_000, 600_000, 880_000]
 
+# Provenance tag distinguishing this dataset/pipeline-state from any other
+# era that might share a results CSV (the Stage 4 checkpoint's 100-star
+# subset, the pre-contamination-fix 2306-star era). Re-running this stage
+# replaces only rows tagged with this exact version, never other eras'
+# rows -- see methods/common.py::clear_previous_run.
+DATASET_VERSION = "sn1.0_skymasked_2220"
+
 # Candidate energy thresholds for tucker_adaptive's calibration scan -- run
 # once each (full Tucker decomposition, not just the rank-selection step) so
 # every candidate's *actual* n_params_used is known before picking the 5
@@ -49,21 +56,27 @@ ADAPTIVE_CANDIDATE_THRESHOLDS = [
 ]
 
 
-def log_per_subclass(method, n_params, original, reconstructed, labels):
-    write_header = not PER_SUBCLASS_PATH.exists()
-    with open(PER_SUBCLASS_PATH, "a", newline="") as f:
+def log_per_subclass(method, n_params, original, reconstructed, labels,
+                      n_stars=None, dataset_version="", path=None):
+    path = path or PER_SUBCLASS_PATH
+    write_header = not path.exists()
+    with open(path, "a", newline="") as f:
         writer = csv.writer(f)
         if write_header:
             writer.writerow([
                 "method", "n_params_stored", "subclass", "n_spectra_in_subclass",
                 "rmse_subclass", "relative_frobenius_error_subclass",
+                "n_stars", "dataset_version", "timestamp",
             ])
+        ts = now_iso()
+        n_stars = n_stars if n_stars is not None else len(labels)
         for subclass in np.unique(labels):
             mask = labels == subclass
             m = compute_metrics(original[mask], reconstructed[mask])
             writer.writerow([
                 method, n_params, subclass, int(mask.sum()),
                 m["rmse_global"], m["relative_frobenius_error"],
+                n_stars, dataset_version, ts,
             ])
 
 
@@ -149,6 +162,13 @@ def main():
           f"{len(np.unique(subclass))} subclasses")
     print(f"Target budgets: {TARGET_BUDGETS}\n")
 
+    # Replace only this run's own prior rows (same dataset_version), not
+    # other eras sharing these files (Stage 4 checkpoint, pre-fix 2306-star
+    # era) -- see methods/common.py::clear_previous_run, QA Issue 2.
+    from common import SWEEP_RESULTS_PATH  # noqa: E402
+    clear_previous_run(SWEEP_RESULTS_PATH, DATASET_VERSION)
+    clear_previous_run(PER_SUBCLASS_PATH, DATASET_VERSION)
+
     history = {"pca": [], "tucker_global": [], "tucker_adaptive": [], "block_independent": []}
 
     # ---- Calibrate tucker_adaptive's achievable n_params once, reused for all 5 targets ----
@@ -173,9 +193,10 @@ def main():
         print(f"PCA: k={k}, n_params={p}, runtime={runtime:.1f}s, rel_frob={m['relative_frobenius_error']:.4f}")
         log_run(RunRecord(
             method="pca", timestamp=now_iso(), n_stars=n_stars, rank_config=f"k={k}",
-            n_params_stored=p, init_method="deterministic-SVD", runtime_seconds=runtime, **m,
+            n_params_stored=p, init_method="deterministic-SVD", runtime_seconds=runtime,
+            dataset_version=DATASET_VERSION, **m,
         ))
-        log_per_subclass("pca", p, flux, recon, subclass)
+        log_per_subclass("pca", p, flux, recon, subclass, n_stars=n_stars, dataset_version=DATASET_VERSION)
         history["pca"].append((p, m["relative_frobenius_error"]))
 
         # ---- Tucker global ----
@@ -187,9 +208,10 @@ def main():
         print(f"Tucker global: ranks={ranks}, n_params={p}, runtime={runtime:.1f}s, rel_frob={m['relative_frobenius_error']:.4f}")
         log_run(RunRecord(
             method="tucker_global", timestamp=now_iso(), n_stars=n_stars, rank_config=str(ranks),
-            n_params_stored=p, init_method="svd", runtime_seconds=runtime, **m,
+            n_params_stored=p, init_method="svd", runtime_seconds=runtime,
+            dataset_version=DATASET_VERSION, **m,
         ))
-        log_per_subclass("tucker_global", p, tensor, recon, subclass)
+        log_per_subclass("tucker_global", p, tensor, recon, subclass, n_stars=n_stars, dataset_version=DATASET_VERSION)
         history["tucker_global"].append((p, m["relative_frobenius_error"]))
 
         # ---- Tucker adaptive (pick nearest pre-calibrated threshold) ----
@@ -200,9 +222,9 @@ def main():
         log_run(RunRecord(
             method="tucker_adaptive", timestamp=now_iso(), n_stars=n_stars, rank_config="per-subclass HOSVD",
             energy_threshold=str(best_thr), n_params_stored=p, init_method="svd",
-            runtime_seconds=runtime, **m,
+            runtime_seconds=runtime, dataset_version=DATASET_VERSION, **m,
         ))
-        log_per_subclass("tucker_adaptive", p, tensor, recon, subclass)
+        log_per_subclass("tucker_adaptive", p, tensor, recon, subclass, n_stars=n_stars, dataset_version=DATASET_VERSION)
         history["tucker_adaptive"].append((p, m["relative_frobenius_error"]))
 
         # ---- Block-independent compression ----
@@ -215,9 +237,9 @@ def main():
         log_run(RunRecord(
             method="block_independent", timestamp=now_iso(), n_stars=n_stars, rank_config=f"uniform r={r}",
             block_boundaries="see tensor/block_map.csv", n_params_stored=p, init_method="svd",
-            runtime_seconds=runtime, **m,
+            runtime_seconds=runtime, dataset_version=DATASET_VERSION, **m,
         ))
-        log_per_subclass("block_independent", p, tensor, recon, subclass)
+        log_per_subclass("block_independent", p, tensor, recon, subclass, n_stars=n_stars, dataset_version=DATASET_VERSION)
         history["block_independent"].append((p, m["relative_frobenius_error"]))
 
     print("\n=== Monotonicity check (relative_frobenius_error vs n_params, per method) ===")

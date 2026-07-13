@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from common import RunRecord, compute_metrics, log_run, now_iso
+from common import RunRecord, compute_metrics, log_run, now_iso, clear_previous_run, SWEEP_RESULTS_PATH
 from pca_baseline import pca_compress
 from tucker_global import tucker_compress
 from tucker_adaptive import adaptive_tucker_compress
@@ -22,6 +22,9 @@ TENSOR_DIR = Path(__file__).parent.parent / "tensor"
 
 N_SUBSET = 100
 SEED = 0
+
+# Provenance tag -- see methods/common.py::clear_previous_run, QA Issue 2.
+DATASET_VERSION = "checkpoint_100subset"
 
 
 def load_subset():
@@ -49,6 +52,7 @@ def load_subset():
 
 
 def main():
+    clear_previous_run(SWEEP_RESULTS_PATH, DATASET_VERSION)
     flux_subset, tensor_subset, subclass_subset = load_subset()
     n_stars, n_wavelength = flux_subset.shape
     _, block_width, n_blocks = tensor_subset.shape
@@ -66,7 +70,7 @@ def main():
     log_run(RunRecord(
         method="pca", timestamp=now_iso(), n_stars=n_stars, rank_config=f"k={pca_rank}",
         n_params_stored=pca_params, init_method="deterministic-SVD", runtime_seconds=pca_runtime,
-        **pca_metrics,
+        dataset_version=DATASET_VERSION, **pca_metrics,
     ))
 
     # ---- Tucker global ----
@@ -81,7 +85,7 @@ def main():
     log_run(RunRecord(
         method="tucker_global", timestamp=now_iso(), n_stars=n_stars, rank_config=str(tucker_ranks),
         n_params_stored=tg_params, init_method="svd", runtime_seconds=tg_runtime,
-        **tg_metrics,
+        dataset_version=DATASET_VERSION, **tg_metrics,
     ))
 
     # ---- by-hand verification for tucker_global (kickoff item 3) ----
@@ -114,7 +118,7 @@ def main():
     log_run(RunRecord(
         method="tucker_adaptive", timestamp=now_iso(), n_stars=n_stars, rank_config="per-subclass HOSVD",
         energy_threshold=str(energy_threshold), n_params_stored=ta_params, init_method="svd",
-        runtime_seconds=ta_runtime, **ta_metrics,
+        runtime_seconds=ta_runtime, dataset_version=DATASET_VERSION, **ta_metrics,
     ))
 
     # ---- Block-independent compression (per-region SVD; not Tucker -- see methods/block_independent.py) ----
@@ -130,7 +134,7 @@ def main():
     log_run(RunRecord(
         method="block_independent", timestamp=now_iso(), n_stars=n_stars, rank_config=f"uniform r={block_ranks[0]}",
         block_boundaries="see tensor/block_map.csv", n_params_stored=tb_params, init_method="svd",
-        runtime_seconds=tb_runtime, **tb_metrics,
+        runtime_seconds=tb_runtime, dataset_version=DATASET_VERSION, **tb_metrics,
     ))
 
     print("\nStage 4 checkpoint complete. All shapes matched, all errors finite, n_params_used verified by hand.")
