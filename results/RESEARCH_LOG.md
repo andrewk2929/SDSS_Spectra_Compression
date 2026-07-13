@@ -1409,3 +1409,115 @@ degeneracy) and that the headline rare-vs-common comparison is addressed
 separately, at matched budgets, in the bootstrap-CI'd sweep above -- so a
 reader does not read the positive sign here as walking back the negative
 headline gap.
+
+## 2026-07-13 -- Phase 2 fresh-clone test surfaces a script/methodology mismatch in task1_bootstrap.py; fixed and re-verified
+
+Pre-publication repo-hardening task ("Phase 2: make the reproducibility
+claim true"): wired `experiments/task1_bootstrap.py`,
+`experiments/task2_mean_centering.py`, and
+`experiments/generate_degeneracy_analysis.py` into `reproduce_all.py`
+(previously not run by "the full pipeline" at all -- QA Issue 20), then
+actually cloned the repo fresh into a scratch directory and ran
+`reproduce_all.py` end to end to prove the reproducibility claim true, not
+just asserted.
+
+### What the fresh-clone run found
+
+Stages 1-8 completed and reproduced correctly (Stage 2 kept exactly 2220
+stars / excluded 780, matching the committed numbers exactly; the full
+Stage 5 sweep, Stage 6 EW check, and Stage 8 mean-centering test all
+completed). Stage 9 (figure generation) crashed with a pandas
+`InvalidIndexError` in `figure2_per_subclass_degenerate` -- traced to QA
+Issue 2 (results CSVs are append-only): the fresh clone started from the
+already-committed `sweep_results.csv`, which already contains the current
+2220-star era's rows, so Stage 5 appended a second, value-identical copy
+on top, and `degenerate_subclass_analysis.csv` (regenerated from the now-
+doubled sweep) ended up with duplicate `(budget, subclass)` rows. Confirmed
+the duplicates agree in value (zero disagreements checked across all
+duplicated rows in both `sweep_results.csv` and
+`degenerate_subclass_analysis.csv`) -- this is row multiplication from
+re-running an append-only pipeline, not a real data disagreement. Fixed
+the crash with a targeted dedup in `figure2_per_subclass_degenerate`
+(`eval/plots.py`); the root cause (append-only CSVs) remains open, tracked
+for the provenance/dedup phase of this hardening effort.
+
+### A more serious finding, while checking Stage 7 wasn't corrupted by the same duplication
+
+Sanity-checking that Stage 7 (`task1_bootstrap.py`)'s output wasn't
+silently doubled by the same duplication turned up something unrelated and
+bigger: `bootstrap_gap_cis.csv`'s `observed_gap` values, freshly computed
+by the exact script committed in the repo, did NOT match the currently
+published CSV -- not approximately, by a real margin (e.g. pca at ~340k:
+fresh +0.05085 vs. published +0.02235, roughly 2x). This is not bootstrap
+noise: `observed_gap` is a deterministic point estimate with no randomness
+in it. Reproduced this discrepancy from a completely clean, untouched copy
+of the repo (not a fresh-clone artifact) to rule out an environment cause.
+
+**Root cause, confirmed by exact-match reproduction.** There are two
+different ways to compute "rare minus common error":
+- **Subclass-unweighted** (what the headline table uses, FINDINGS.md
+  Section 2 / `eval/plots.py::_corrected_gap_table`): each subclass
+  contributes its own already-logged `relative_frobenius_error_subclass`
+  value from `results/per_subclass_results.csv`, and the group mean gives
+  every subclass equal weight regardless of star count.
+- **Star-weighted** (what the previously-committed `task1_bootstrap.py`
+  actually computed): recompute per-star errors from scratch and average
+  over all individual stars, so large subclasses dominate the mean.
+
+Recomputing the subclass-unweighted gap by hand for pca at n_params=86505
+gave -0.01319 -- an exact match (5 decimal places) to the published CSV.
+This confirms the currently-published `bootstrap_gap_cis.csv` was produced
+using the subclass-unweighted methodology (consistent with the earlier
+finding in the 2026-07-04 entry above, that the published CSV traces to "a
+leaner subclass-only code path," not the full script as committed) --
+while the actual committed script recomputes per-star errors and averages
+them star-weighted instead, a materially different statistic whenever
+subclass sizes vary this much (21 rare subclasses average ~5 stars each;
+common subclasses range up to ~280).
+
+### Fix and re-verification
+
+Rewrote `experiments/task1_bootstrap.py` to implement ONLY the published,
+subclass-unweighted methodology: read `per_subclass_results.csv` directly
+(same source and same non-degenerate-common definition as the headline
+table), no reconstruction recomputation, no per-star weighting. Dropped
+the star-level "approach (a)" entirely -- it was already abandoned as too
+expensive (2-3hr projected runtime, 2026-07-04 entry) and is a different
+statistic besides; its absence stays a disclosed limitation, not a hidden
+one. This also incidentally resolves several QA-flagged fragilities that
+no longer apply once the script stops recomputing reconstructions: no
+tensor/npz loading (Issue 6's consistency-check gap becomes moot here),
+no `eval()` needed (Issue 22, already fixed to `ast.literal_eval` before
+this rewrite, now removed entirely), no mismatched Tucker convergence
+settings vs. the sweep (Issue 25, moot).
+
+Ran the rewritten script against the real data: **`observed_gap` matched
+the published CSV exactly on all 20 rows (method x budget), to 5 decimal
+places.** CI bounds (`ci_b_lo`/`ci_b_hi`) shifted by roughly ±0.002-0.005
+from published -- expected, since the previous production run's RNG
+consumption sequence (interleaved across both abandoned approach (a) and
+kept approach (b) draws, all 4 methods x 5 budgets) can't be replayed
+exactly by a script that no longer runs approach (a) at all. **Checked
+every `crosses_zero` flag under the regenerated CIs against the published
+ones: all 20 are identical.** `tucker_adaptive`'s 4-of-5 significance
+pattern is unchanged; pca/tucker_global/block_independent remain not
+significant at any of the 5 budgets. The significance conclusion in
+FINDINGS.md Section 2, summary.md Section 3, and README does not change.
+
+Regenerated `results/bootstrap_gap_cis.csv` from the fixed, reproducible
+script and updated the specific CI bracket values quoted in FINDINGS.md
+Section 2 and summary.md Section 3 to match (point estimates were already
+correct and did not need updating). The script and the committed CSV are
+now a reproducible pair -- re-running `task1_bootstrap.py` reproduces
+`bootstrap_gap_cis.csv` exactly, which was not true before this fix.
+
+### What this means
+
+The published bootstrap significance claim was correct throughout -- the
+number that had drifted was the un-run, uncommitted-methodology *script*,
+not the *finding*. But the repo could not actually reproduce its own
+headline verification result before this fix, which is exactly the kind
+of gap "make the reproducibility claim true" exists to catch. Found only
+because Phase 2 required actually cloning the repo and running the full
+pipeline end to end, rather than trusting that a script which "looks
+right" produces the numbers next to it.

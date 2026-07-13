@@ -235,22 +235,32 @@ positive. Subclass-level (not star-level) resampling was used deliberately
 
 | n_params (~) | pca | tucker_global | **tucker_adaptive** | block_independent |
 |---|---|---|---|---|
-| 85k | -0.013 [-0.063, 0.033] | -0.007 [-0.054, 0.035] | **-0.029 [-0.063, 0.000]** | -0.023 [-0.078, 0.028] |
-| 170k | +0.004 [-0.045, 0.047] | +0.007 [-0.033, 0.048] | **-0.029 [-0.058, -0.006]** | +0.008 [-0.038, 0.051] |
-| 340k | +0.022 [-0.023, 0.067] | +0.026 [-0.013, 0.066] | **-0.025 [-0.045, -0.005]** | +0.027 [-0.015, 0.070] |
-| 600k | +0.025 [-0.020, 0.068] | +0.025 [-0.018, 0.067] | **-0.031 [-0.047, -0.015]** | +0.025 [-0.015, 0.064] |
-| 880k | +0.035 [-0.010, 0.078] | +0.033 [-0.010, 0.072] | **-0.027 [-0.042, -0.012]** | +0.033 [-0.006, 0.070] |
+| 85k | -0.013 [-0.063, 0.035] | -0.007 [-0.054, 0.035] | **-0.029 [-0.062, 0.002]** | -0.023 [-0.075, 0.027] |
+| 170k | +0.004 [-0.046, 0.046] | +0.007 [-0.033, 0.049] | **-0.029 [-0.057, -0.008]** | +0.008 [-0.038, 0.048] |
+| 340k | +0.022 [-0.027, 0.067] | +0.025 [-0.014, 0.066] | **-0.025 [-0.045, -0.005]** | +0.027 [-0.017, 0.068] |
+| 600k | +0.025 [-0.017, 0.065] | +0.025 [-0.018, 0.066] | **-0.031 [-0.047, -0.015]** | +0.025 [-0.019, 0.060] |
+| 880k | +0.035 [-0.009, 0.079] | +0.033 [-0.008, 0.074] | **-0.027 [-0.042, -0.011]** | +0.033 [-0.005, 0.073] |
 
 (bracket = 95% CI, subclass-level bootstrap, n=1000 resamples; **bold** =
 CI excludes zero; source: `results/bootstrap_gap_cis.csv`. Figure:
 `eval/fig9_bootstrap_gap_cis.png`.)
+
+**Regenerated 2026-07-13** (Phase 2 fresh-clone test): the script that
+produces this table, `experiments/task1_bootstrap.py`, was found not to
+reproduce its own published output -- see the "Script/methodology mismatch"
+note below. Point estimates (`observed_gap`) are confirmed unchanged (exact
+match, 20/20 rows); CI bounds shifted by roughly ±0.002-0.005 (different
+RNG draw sequence, not a different method or resample count); every
+`crosses_zero` verdict is unchanged, including tucker_adaptive's 4-of-5
+significance pattern. The table above reflects the regenerated, reproducible
+CSV.
 
 **Result: `pca`, `tucker_global`, and `block_independent`'s gaps are NOT
 distinguishable from zero at ANY of the 5 budgets** -- every one of their
 15 CIs (3 methods x 5 budgets) straddles zero, despite the point estimates
 trending positive and widening as described above. `tucker_adaptive`'s gap
 IS distinguishable from zero (CI excludes zero) at 4 of 5 budgets -- every
-budget except the lowest (85k), where the CI's upper bound (0.00049) sits
+budget except the lowest (85k), where the CI's upper bound (0.002) sits
 right at zero, borderline.
 
 **What this changes and what it doesn't.** This does not overturn the

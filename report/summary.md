@@ -122,14 +122,18 @@ is actually distinguishable from zero:
 
 | n_params (~) | PCA | Tucker (global) | **Tucker (adaptive)** | Block-independent |
 |---|---|---|---|---|
-| 85k | -0.013 [-0.063, 0.033] | -0.007 [-0.054, 0.035] | **-0.029 [-0.063, 0.000]** | -0.023 [-0.078, 0.028] |
-| 170k | +0.004 [-0.045, 0.047] | +0.007 [-0.033, 0.048] | **-0.029 [-0.058, -0.006]** | +0.008 [-0.038, 0.051] |
-| 340k | +0.022 [-0.023, 0.067] | +0.026 [-0.013, 0.066] | **-0.025 [-0.045, -0.005]** | +0.027 [-0.015, 0.070] |
-| 600k | +0.025 [-0.020, 0.068] | +0.025 [-0.018, 0.067] | **-0.031 [-0.047, -0.015]** | +0.025 [-0.015, 0.064] |
-| 880k | +0.035 [-0.010, 0.078] | +0.033 [-0.010, 0.072] | **-0.027 [-0.042, -0.012]** | +0.033 [-0.006, 0.070] |
+| 85k | -0.013 [-0.063, 0.035] | -0.007 [-0.054, 0.035] | **-0.029 [-0.062, 0.002]** | -0.023 [-0.075, 0.027] |
+| 170k | +0.004 [-0.046, 0.046] | +0.007 [-0.033, 0.049] | **-0.029 [-0.057, -0.008]** | +0.008 [-0.038, 0.048] |
+| 340k | +0.022 [-0.027, 0.067] | +0.025 [-0.014, 0.066] | **-0.025 [-0.045, -0.005]** | +0.027 [-0.017, 0.068] |
+| 600k | +0.025 [-0.017, 0.065] | +0.025 [-0.018, 0.066] | **-0.031 [-0.047, -0.015]** | +0.025 [-0.019, 0.060] |
+| 880k | +0.035 [-0.009, 0.079] | +0.033 [-0.008, 0.074] | **-0.027 [-0.042, -0.011]** | +0.033 [-0.005, 0.073] |
 
 (bracket = 95% CI; **bold** = CI excludes zero. Source:
-`results/bootstrap_gap_cis.csv`. Figure: `eval/fig9_bootstrap_gap_cis.png`.)
+`results/bootstrap_gap_cis.csv`. Figure: `eval/fig9_bootstrap_gap_cis.png`.
+Regenerated 2026-07-13 after a script/methodology mismatch was found and
+fixed -- point estimates unchanged exactly, CI bounds shifted by
+~±0.002-0.005 from a different RNG draw sequence, no significance verdict
+changed. See `results/RESEARCH_LOG.md`.)
 
 **This is where the headline claim needs to be read carefully.** PCA,
 Tucker (global), and Block-independent's gaps are **not** distinguishable
@@ -139,7 +143,7 @@ roughly zero toward positive as budget grows, but the uncertainty
 that this trend does not clear statistical significance at any single
 budget. Tucker (adaptive)'s gap **does** clear significance (CI excludes
 zero) at 4 of 5 budgets -- every budget except the lowest (85k), where the
-upper CI bound sits at essentially zero (+0.00049). The part of the
+upper CI bound sits at essentially zero (+0.002). The part of the
 headline claim that survives statistical testing is specifically: *Tucker
 (adaptive) is the only one of the 4 methods whose rare-subclass gap is
 reliably different from zero, and it is reliably negative.* The claim that

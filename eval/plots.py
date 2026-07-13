@@ -104,8 +104,18 @@ def figure2_per_subclass_degenerate():
     sub = pd.read_csv(RESULTS_DIR / "per_subclass_results.csv")
     degen = pd.read_csv(RESULTS_DIR / "degenerate_subclass_analysis.csv")
     degen_here = degen[degen["n_params_budget"] == HEADLINE_BUDGET].set_index("subclass")
+    # results/ CSVs are append-only (QA Issue 2 -- unresolved, tracked for
+    # Phase 3): re-running Stage 5/6b on top of an already-committed
+    # sweep_results.csv appends a second, value-identical copy of the
+    # current-era rows rather than replacing them, which regenerates
+    # degenerate_subclass_analysis.csv with duplicate (budget, subclass)
+    # rows. Deduplicating here (values are identical across duplicates,
+    # confirmed -- this is row multiplication, not row disagreement) is a
+    # narrow fix for the resulting crash, not a fix for the root cause.
+    degen_here = degen_here[~degen_here.index.duplicated(keep="first")]
 
     ta = sub[(sub["method"] == "tucker_adaptive") & (sub["n_params_stored"] == HEADLINE_BUDGET)].copy()
+    ta = ta.drop_duplicates(subset=["subclass"], keep="first")
     ta["is_degenerate"] = ta["subclass"].map(degen_here["is_degenerate_wavelength_block"])
     ta = ta.sort_values("n_spectra_in_subclass", ascending=False)
 
