@@ -169,6 +169,8 @@ because none of them touch any number reported in `report/summary.md` or
 and confirmed not to have fired). Worth reading before extending this
 pipeline to a different dataset.
 
+Paper in progress
+
 ## References
 
 Full citations in `report/summary.md` → References. Key:
